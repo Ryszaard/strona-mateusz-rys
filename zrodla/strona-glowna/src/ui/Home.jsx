@@ -15,7 +15,7 @@ export default function Home() {
       <section className="wrap py-24 md:py-32">
         <div className="reveal max-w-2xl">
           <p className="kicker text-mblue">Oferta</p>
-          <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.02em] md:text-6xl">Wybierz, od czego zaczynamy.</h2>
+          <h2 className="mt-5 font-serif text-5xl font-medium leading-[1.02] md:text-7xl">Wybierz, od czego zaczynamy.</h2>
           <p className="mt-5 text-[16px] font-light leading-relaxed text-white/65 md:text-[18px]">
             Każdą stronę projektuję od zera, pod Twoją firmę. Ceny są końcowe i ustalamy je przed rozpoczęciem pracy.
           </p>
@@ -25,15 +25,15 @@ export default function Home() {
             <a
               key={p.name}
               href="/oferta#cennik"
-              className={`reveal group relative flex flex-col rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 ${
-                p.hot ? 'border-mblue/70 bg-mblue/10' : 'border-white/10 bg-white/[0.03] hover:border-white/25'
+              className={`reveal group relative flex flex-col rounded-[4px] border p-7 transition duration-300 hover:-translate-y-1 ${
+                p.hot ? 'border-mblue/60 bg-gradient-to-b from-mblue/[0.09] to-transparent' : 'border-white/10 bg-white/[0.02] hover:border-mblue/40'
               }`}
             >
-              {p.hot && <span className="absolute -top-3 left-6 rounded-full bg-mblue px-3 py-1 text-[11px] font-semibold">Najczęściej wybierana</span>}
-              <span className="text-[15px] font-semibold">{p.name}</span>
-              <span className="mt-3 text-3xl font-bold tracking-tight">{p.price}</span>
+              {p.hot && <span className="absolute -top-3 left-7 bg-grad px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#17120b]">Najczęściej wybierana</span>}
+              <span className="font-serif text-[24px] font-semibold leading-tight">{p.name}</span>
+              <span className="serif-num mt-4 font-serif text-[40px] font-medium leading-none text-mblue">{p.price}</span>
               <span className="mt-3 flex-1 text-[14px] font-light leading-relaxed text-white/60">{p.desc}</span>
-              <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-white/80 group-hover:text-white">
+              <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-mblue/80 group-hover:text-mblue">
                 Szczegóły <Arrow />
               </span>
             </a>
@@ -45,7 +45,7 @@ export default function Home() {
         <div className="wrap grid items-center gap-10 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
           <div className="reveal">
             <p className="kicker text-mblue">Jak to działa</p>
-            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.02em] md:text-5xl">Ty opisujesz pomysł.<br />Ja buduję stronę.</h2>
+            <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.05] md:text-6xl">Ty opisujesz pomysł.<br /><em className="bg-grad bg-clip-text pr-1 text-transparent">Ja buduję stronę.</em></h2>
             <p className="mt-5 max-w-xl text-[16px] font-light leading-relaxed text-white/65">
               Wypełniasz krótki formularz: dane firmy, logo, inspiracje i kolory. Ustalamy szczegóły i cenę, a Ty dostajesz gotową stronę, którą sam umieszczasz w internecie.
             </p>

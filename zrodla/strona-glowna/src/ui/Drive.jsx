@@ -127,7 +127,7 @@ export default function Drive({ onExplore }) {
         {/* ---------- intro ---------- */}
         <div className="d-hero absolute inset-x-0 top-[16svh] flex flex-col items-center text-center">
           <p className="kicker text-white/60">Mateusz Ryś · Strony internetowe</p>
-          <h1 className="mt-4 max-w-[92vw] text-[34px] font-bold leading-[1.05] tracking-[-0.02em] md:text-6xl">Taką stronę zrobię<br />dla Twojej firmy.</h1>
+          <h1 className="mt-5 max-w-[92vw] font-serif text-[44px] font-medium leading-[1] tracking-[-0.01em] md:text-[84px]">Taką stronę zrobię<br /><em className="bg-grad bg-clip-text pr-1 font-medium text-transparent">dla Twojej firmy.</em></h1>
           <p className="mt-4 max-w-[86vw] text-[14px] font-light text-white/60 md:text-[16px]">Przewiń i zobacz, jak może przyciągać uwagę Twoich klientów.</p>
         </div>
         <div className="d-hero absolute inset-x-0 bottom-[7svh] flex flex-col items-center gap-4">
@@ -140,12 +140,12 @@ export default function Drive({ onExplore }) {
         {/* ---------- chapters ---------- */}
         <div className="d-ch1 invisible absolute bottom-[12svh] left-5 max-w-[86vw] md:bottom-auto md:left-12 md:top-1/2 md:max-w-[360px] md:-translate-y-1/2">
           <p className="kicker text-mblue">Efekt wow</p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight md:text-5xl">Strona, obok której nie przejdziesz obojętnie.</h2>
+          <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.05] md:text-6xl">Strona, obok której nie przejdziesz obojętnie.</h2>
           <p className="mt-3 text-[15px] font-light leading-relaxed text-white/70">Ruch, światło i klimat, które zatrzymują klienta na dłużej. Dokładnie to, co teraz oglądasz.</p>
         </div>
         <div className="d-ch2 invisible absolute bottom-[12svh] right-5 max-w-[86vw] text-right md:bottom-auto md:right-12 md:top-1/2 md:max-w-[360px] md:-translate-y-1/2">
           <p className="kicker text-mblue">Strona już od</p>
-          <p className="mt-2 text-6xl font-bold tabular-nums md:text-8xl">
+          <p className="serif-num mt-2 font-serif text-7xl font-medium md:text-9xl">
             <span className="d-ps">0</span>
             <span className="ml-2 text-2xl font-light text-white/60 md:text-3xl">zł</span>
           </p>
@@ -153,7 +153,7 @@ export default function Drive({ onExplore }) {
         </div>
         <div className="d-ch3 invisible absolute bottom-[12svh] left-5 max-w-[86vw] md:bottom-auto md:left-12 md:top-1/2 md:max-w-[360px] md:-translate-y-1/2">
           <p className="kicker text-mblue">Tylko dla Ciebie</p>
-          <p className="mt-2 text-6xl font-bold md:text-8xl">1:1</p>
+          <p className="serif-num mt-2 font-serif text-7xl font-medium md:text-9xl">1:1</p>
           <p className="mt-2 text-[15px] font-light text-white/70">Każdy projekt od zera, bez szablonów. Rozmawiasz bezpośrednio ze mną.</p>
         </div>
 
@@ -172,9 +172,9 @@ export default function Drive({ onExplore }) {
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/90" />
           <div className="relative">
             <p className="d-fin-sub kicker text-white/70">mateuszrys.pl</p>
-            <h2 className="mt-5 text-[13vw] font-extrabold uppercase leading-[0.9] tracking-[-0.02em] md:text-[8.5vw]">
+            <h2 className="mt-5 font-serif text-[17vw] font-medium leading-[0.88] tracking-[-0.02em] md:text-[10vw]">
               <span className="block overflow-hidden"><span className="d-word inline-block">Chcesz</span></span>
-              <span className="block overflow-hidden"><span className="d-word inline-block">więcej?</span></span>
+              <span className="block overflow-hidden"><span className="d-word inline-block bg-grad bg-clip-text pr-[0.08em] italic text-transparent">więcej?</span></span>
             </h2>
             <p className="d-fin-sub mx-auto mt-6 max-w-md text-[15px] font-light text-white/75">
               Taką stronę albo zupełnie inną zaprojektuję dla Twojej firmy. Ty opisujesz pomysł, ja zamieniam go w stronę, która sprzedaje.

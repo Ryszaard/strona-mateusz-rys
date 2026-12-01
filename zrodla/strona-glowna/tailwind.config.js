@@ -5,15 +5,16 @@ export default {
     extend: {
       fontFamily: {
         display: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Cormorant', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        mblue: '#7c5cff',
-        mdark: '#6a48f0',
+        mblue: '#c9a96e',
+        mdark: '#a8874f',
         mred: '#e4002b',
-        ink: '#0b0d17',
+        ink: '#0b0a09',
       },
-      backgroundImage: { grad: 'linear-gradient(120deg,#7c5cff 0%,#22d3ee 100%)' },
+      backgroundImage: { grad: 'linear-gradient(120deg,#a9854c 0%,#ead6a8 50%,#b8935a 100%)' },
       keyframes: {
         drop: {
           '0%': { transform: 'translateY(-6px)', opacity: 0 },

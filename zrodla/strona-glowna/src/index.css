@@ -4,14 +4,15 @@
 
 html { background: #000; scroll-behavior: auto; }
 body { font-family: 'Inter', system-ui, sans-serif; color: #262626; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-::selection { background: #7c5cff; color: #fff; }
+::selection { background: #c9a96e; color: #17120b; }
 
 @layer components {
+  .serif-num { font-variant-numeric: lining-nums tabular-nums; }
   .wrap { @apply mx-auto w-full max-w-[1440px] px-5 md:px-12; }
-  .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.18em]; }
-  .btn { @apply inline-flex items-center justify-center gap-3 px-7 h-12 rounded-full text-[14px] font-semibold tracking-wide transition duration-300; }
-  .btn-primary { @apply btn bg-grad text-white shadow-[0_10px_30px_-10px_#7c5cffaa] hover:brightness-110; }
-  .btn-light { @apply btn border border-white/70 text-white hover:bg-white hover:text-black; }
+  .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.32em]; }
+  .btn { @apply inline-flex items-center justify-center gap-3 px-8 h-[52px] rounded-[2px] text-[12.5px] font-semibold uppercase tracking-[0.12em] transition duration-300; }
+  .btn-primary { @apply btn bg-grad text-[#17120b] shadow-[0_18px_40px_-18px_rgba(201,169,110,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] hover:brightness-105; }
+  .btn-light { @apply btn border border-[#c9a96e]/50 text-white hover:border-[#c9a96e] hover:bg-[#c9a96e]/10; }
   .btn-dark { @apply btn border border-[#262626] text-[#262626] hover:bg-[#262626] hover:text-white; }
   .link-arrow { @apply inline-flex items-center gap-2 text-[14px] font-semibold text-mblue hover:underline underline-offset-4; }
 }

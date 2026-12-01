@@ -19,12 +19,12 @@ function LangSwitch() {
   const [lang, setL] = useState(getLang())
   useEffect(() => onLangChange(setL), [])
   return (
-    <div className="flex items-center rounded-full border border p-[3px] text-[12px] font-semibold" style={{ borderColor: 'color-mix(in srgb, currentColor 35%, transparent)' }} role="group" aria-label="Język / Language">
+    <div className="flex items-center rounded-[2px] border border p-[3px] text-[12px] font-semibold" style={{ borderColor: 'color-mix(in srgb, currentColor 35%, transparent)' }} role="group" aria-label="Język / Language">
       {['pl', 'en'].map((l) => (
         <button
           key={l}
           onClick={() => setLang(l)}
-          className={`rounded-full px-[10px] py-[5px] uppercase transition ${lang === l ? 'bg-grad text-white' : 'opacity-70 hover:opacity-100'}`}
+          className={`rounded-[1px] px-[10px] py-[5px] uppercase transition ${lang === l ? 'bg-grad text-[#17120b]' : 'opacity-70 hover:opacity-100'}`}
         >
           {l}
         </button>
@@ -43,9 +43,9 @@ function Nav({ solid }) {
     >
       <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
         <a href="/" className="flex items-center gap-[10px] text-left" aria-label="Mateusz Ryś – strona główna">
-          <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] bg-grad text-[14px] font-extrabold">MR</span>
+          <span className="grid h-[34px] w-[34px] place-items-center border border-mblue font-serif text-[16px] font-semibold tracking-[0.04em] text-mblue">MR</span>
           <span className="leading-tight">
-            <span className="block text-[16px] font-bold tracking-tight">Mateusz Ryś</span>
+            <span className="block font-serif text-[19px] font-semibold leading-none">Mateusz Ryś</span>
             <span className="block text-[12px] font-medium text-white/60">Strony internetowe</span>
           </span>
         </a>
