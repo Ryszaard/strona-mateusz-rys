@@ -9,8 +9,10 @@ const MAX_MSG = 800;          // znaków w jednej wiadomości
 const MAX_TURNS = 12;         // ile ostatnich wiadomości trafia do modelu
 const LIMIT_IP_DZIEN = 40;    // wiadomości dziennie z jednego adresu IP
 const LIMIT_DZIEN = 400;      // wiadomości dziennie łącznie (ochrona darmowego limitu Gemini)
-const DEFAULT_MODEL = 'gemini-flash-latest';
-const FALLBACK_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
+// Przy tych kodach próbujemy modelu zapasowego (brak modelu, limit, przeciążenie, błąd serwera Google)
+const SPROBUJ_ZAPASOWY = new Set([404, 429, 500, 502, 503, 504]);
 
 let wiedza = null;
 
@@ -62,6 +64,7 @@ async function sprawdzLimit(env, ip) {
 async function zapytajGemini(env, model, system, contents) {
   return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
+    signal: AbortSignal.timeout(15000), // nie czekamy w nieskończoność – potem model zapasowy
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
       system_instruction: { parts: [{ text: system }] },
@@ -102,20 +105,22 @@ export async function onRequestPost({ request, env }) {
   }
 
   const system = `${ZASADY}\n\nINFORMACJE O OFERCIE (jedyne źródło wiedzy):\n${await pobierzWiedze(env, request.url)}`;
-  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+  const modele = [...new Set([env.GEMINI_MODEL || DEFAULT_MODEL, FALLBACK_MODEL])];
 
   let r;
-  try {
-    r = await zapytajGemini(env, model, system, contents);
-    if (r.status === 404 && model !== FALLBACK_MODEL) r = await zapytajGemini(env, FALLBACK_MODEL, system, contents);
-  } catch {
-    return json({ ok: false, error: 'upstream' }, 502);
+  for (const model of modele) {
+    try {
+      r = await zapytajGemini(env, model, system, contents);
+    } catch {
+      r = null;
+    }
+    if (r && r.ok) break;
+    if (r) console.log('Gemini error', model, r.status, (await r.clone().text()).slice(0, 300));
+    if (r && !SPROBUJ_ZAPASOWY.has(r.status)) break;
   }
+  if (!r) return json({ ok: false, error: 'upstream' }, 502);
   if (r.status === 429) return json({ ok: false, error: 'busy' }, 429);
-  if (!r.ok) {
-    console.log('Gemini error', r.status, (await r.text()).slice(0, 300));
-    return json({ ok: false, error: 'upstream' }, 502);
-  }
+  if (!r.ok) return json({ ok: false, error: 'upstream' }, 502);
 
   const data = await r.json();
   const reply = (data.candidates?.[0]?.content?.parts || [])
