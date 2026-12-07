@@ -64,6 +64,7 @@ async function sprawdzLimit(env, ip) {
 async function zapytajGemini(env, model, system, contents) {
   return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
+    signal: AbortSignal.timeout(15000), // nie czekamy w nieskończoność – potem model zapasowy
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
       system_instruction: { parts: [{ text: system }] },

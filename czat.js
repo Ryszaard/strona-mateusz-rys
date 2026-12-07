@@ -146,7 +146,7 @@
     bubble('cz-me', text); input.value = ''; input.style.height = '';
     const typing = bubble('cz-bot cz-typing', ''); typing.innerHTML = '<span></span><span></span><span></span>';
     try {
-      const r = await fetch('/api/czat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-12) }) });
+      const r = await fetch('/api/czat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-12) }), signal: AbortSignal.timeout ? AbortSignal.timeout(40000) : undefined });
       const d = await r.json().catch(() => ({}));
       typing.remove();
       if (d.ok && d.reply) { hist.push({ role: 'model', text: d.reply }); save(); bubble('cz-bot', d.reply); }
