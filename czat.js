@@ -9,7 +9,7 @@
     err: 'Something went wrong. Please try again or call +48 797 414 907.', limit: 'Too many questions for today – please use the form or call +48 797 414 907.',
     busy: 'The assistant is busy right now. Try again in a minute.', off: 'The chat is unavailable right now. Please use the form: mateuszrys.pl/oferta#zamow',
     policy: 'Privacy policy', reset: 'New chat',
-    mic: 'Dictate your question', micStop: 'Stop dictation', micErr: 'No microphone access. Check your browser permissions.', micNone: 'I didn’t hear anything. Try again.'
+    mic: 'Dictate your question', micStop: 'Stop dictation', micErr: 'No microphone access. Check your browser permissions.', micNone: 'I didn’t hear anything. Try again.', listening: 'Listening… speak now'
   };
   const TXT_PL = {
     open: 'Czat z asystentem', close: 'Zamknij czat', title: 'Asystent Mateusza', sub: 'AI · odpowiada od razu',
@@ -19,7 +19,7 @@
     err: 'Coś poszło nie tak. Spróbuj ponownie albo zadzwoń: 797 414 907.', limit: 'Na dziś za dużo pytań – skorzystaj z formularza albo zadzwoń: 797 414 907.',
     busy: 'Asystent jest teraz zajęty. Spróbuj za minutę.', off: 'Czat jest chwilowo niedostępny. Skorzystaj z formularza: mateuszrys.pl/oferta#zamow',
     policy: 'Polityka prywatności', reset: 'Nowa rozmowa',
-    mic: 'Podyktuj pytanie', micStop: 'Zatrzymaj dyktowanie', micErr: 'Brak dostępu do mikrofonu. Sprawdź uprawnienia przeglądarki.', micNone: 'Nic nie usłyszałem. Spróbuj jeszcze raz.'
+    mic: 'Podyktuj pytanie', micStop: 'Zatrzymaj dyktowanie', micErr: 'Brak dostępu do mikrofonu. Sprawdź uprawnienia przeglądarki.', micNone: 'Nic nie usłyszałem. Spróbuj jeszcze raz.', listening: 'Słucham… mów teraz'
   };
   const KEY = 'czat-historia';
   let hist = [];
@@ -55,14 +55,18 @@
 #cz-box #cz-mic{align-self:flex-end;flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border:1px solid #2b261f;border-radius:4px;background:#15130f;color:#c9a96e;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #cz-box #cz-mic[hidden]{display:none}
 #cz-box #cz-mic:hover{border-color:#c9a96e}
-#cz-box #cz-mic.rec{background:#c9a96e;color:#17120b;border-color:#c9a96e;animation:czp 1.2s infinite}
-@keyframes czp{0%{box-shadow:0 0 0 0 rgba(201,169,110,.55)}70%{box-shadow:0 0 0 10px rgba(201,169,110,0)}100%{box-shadow:0 0 0 0 rgba(201,169,110,0)}}
+#cz-box #cz-mic.rec{background:#d9534f;color:#fff;border-color:#d9534f;animation:czp 1.1s infinite}
+@keyframes czp{0%{box-shadow:0 0 0 0 rgba(217,83,79,.7)}70%{box-shadow:0 0 0 12px rgba(217,83,79,0)}100%{box-shadow:0 0 0 0 rgba(217,83,79,0)}}
+#cz-box.cz-rec #cz-in{border-color:#c9a96e;box-shadow:0 0 0 2px rgba(201,169,110,.35)}
+#cz-box.cz-rec #cz-in::placeholder{color:#e6d3a7;opacity:1}
 #cz-note{font-size:11px;color:#8a8274;padding:0 14px 10px;background:#0f0d0a} #cz-note a{color:#a59d90;text-decoration:underline}
 @media (max-width:480px){#cz-box{right:12px;bottom:84px;height:calc(100vh - 110px)}#cz-btn{right:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){#cz-btn,.cz-typing span,#cz-box #cz-mic.rec{transition:none;animation:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const ICON_CHAT = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+  const ICON_MIC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const ICON_STOP = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>';
   const ICON_X = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
   const btn = document.createElement('button');
@@ -73,7 +77,7 @@
   box.id = 'cz-box'; box.setAttribute('role', 'dialog'); box.setAttribute('data-no-i18n', '');
   box.innerHTML = `<div id="cz-head"><span id="cz-dot"></span><div><b></b><small></small></div><div class="cz-x"><button type="button" class="cz-reset"></button><button type="button" class="cz-close">${ICON_X}</button></div></div>
 <div id="cz-log" aria-live="polite"></div><div id="cz-sugg"></div>
-<form id="cz-form"><textarea id="cz-in" rows="1" maxlength="800"></textarea><button id="cz-mic" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="cz-send" type="submit"></button></form>
+<form id="cz-form"><textarea id="cz-in" rows="1" maxlength="800"></textarea><button id="cz-mic" type="button" hidden></button><button id="cz-send" type="submit"></button></form>
 <div id="cz-note"><span></span> <a href="/polityka-prywatnosci"></a></div>`;
   let EN, T, shownLang;
   const pick = () => { EN = (document.documentElement.lang || '').toLowerCase().startsWith('en'); T = EN ? TXT_EN : TXT_PL; };
@@ -89,6 +93,10 @@
   box.querySelector('#cz-send').textContent = T.send;
   const mb = box.querySelector('#cz-mic'), lbl = mb.classList.contains('rec') ? T.micStop : T.mic;
   mb.setAttribute('aria-label', lbl); mb.title = lbl;
+  const on = mb.classList.contains('rec');
+  box.classList.toggle('cz-rec', on);
+  mb.innerHTML = on ? ICON_STOP : ICON_MIC;
+  box.querySelector('#cz-in').placeholder = on ? T.listening : T.ph;
   box.querySelector('#cz-note span').textContent = T.note;
   box.querySelector('#cz-note a').textContent = T.policy;
   box.querySelector('#cz-note a').href = '/polityka-prywatnosci#' + (EN ? 'chat' : 'czat');
