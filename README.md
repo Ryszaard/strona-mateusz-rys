@@ -87,14 +87,16 @@ Sprawdzenie po wdrożeniu: securityheaders.com i developer.mozilla.org/observato
 
 ## Sekrety
 
-Na razie strona **nie używa żadnych kluczy ani haseł**.
+Strona używa jednego klucza: do czatu (Gemini). Nie ma go w kodzie.
 Jeśli pojawią się (np. klucz do wysyłki maili), trafiają TYLKO do:
 GitHub → repozytorium → Settings → Secrets and variables → Actions
 albo do panelu hostingu. W kodzie wyłącznie nazwa zmiennej.
 
 | Nazwa sekretu | Do czego | Gdzie ustawiony |
 |---|---|---|
-| (brak) | | |
+| `GEMINI_API_KEY` | Czat na stronie (Gemini API, darmowy klucz z aistudio.google.com) | Cloudflare → Pages → mateuszrys → Settings → Variables and Secrets (typ Secret, Production i Preview) |
+| `GEMINI_MODEL` (opcjonalnie) | Inny model Gemini niż domyślny `gemini-flash-latest` | jw. (zwykła zmienna) |
+| `CZAT_LIMIT_DZIENNY` (opcjonalnie) | Dzienny limit wiadomości w czacie łącznie (domyślnie 400) | jw. |
 
 ## Kopie zapasowe
 
@@ -121,3 +123,11 @@ albo do panelu hostingu. W kodzie wyłącznie nazwa zmiennej.
 - Panel: `https://mateuszrys.pl/crm` – logowanie Cloudflare Access (kod z maila, tylko mateuszrys1805@gmail.com).
   API panelu `functions/api/crm/[[path]].js` dodatkowo sprawdza token Access (`lib/access.js`, zmienne ACCESS_TEAM_DOMAIN, ACCESS_AUD, ACCESS_ALLOWED_EMAIL).
 - Schemat bazy: `migrations/0001_crm.sql`.
+
+## Czat (asystent AI)
+- Okienko czatu: `czat.js` (dołączony na końcu każdej strony; w podstronach przez `narzedzia/generuj_podstrony.py`).
+- Serwer: `functions/api/czat.js` – przyjmuje pytanie, dokleja zasady i wiedzę z `llms.txt`, pyta Gemini, zwraca odpowiedź. Klucz tylko w `GEMINI_API_KEY`.
+- **Wiedza bota = `llms.txt`.** Po zmianie cennika lub oferty popraw `llms.txt`, a bot będzie odpowiadał według nowych danych.
+- Limity: 40 wiadomości dziennie z jednego IP, 400 łącznie (tabela `chat_usage` w D1 `crm`, tworzy się sama, czyszczona po 7 dniach). Treści rozmów nie są zapisywane.
+- Darmowy Gemini: Google może używać treści rozmów do ulepszania usług – opisane w polityce prywatności (punkt 12).
+- Wyłączenie czatu: usuń `GEMINI_API_KEY` (okienko pokaże „chwilowo niedostępny”) albo usuń linię `<script src="/czat.js"...>` ze stron.

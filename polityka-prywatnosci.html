@@ -76,7 +76,7 @@ hr,.divider{border-color:var(--line)}
 <main class="wrap">
   <article class="pol pol-pl" lang="pl">
 <h1>Polityka prywatności</h1>
-<p class="muted">Ostatnia aktualizacja: 18 listopada 2026</p>
+<p class="muted">Ostatnia aktualizacja: 7 grudnia 2026</p>
 
 <h2>1. Kto jest administratorem Twoich danych</h2>
 <p>Administratorem danych osobowych jest <b>Mateusz Ryś</b>, który tworzy strony internetowe pod nazwą „Mateusz Ryś – Strony internetowe”. W sprawach dotyczących Twoich danych możesz się ze mną skontaktować:</p>
@@ -104,6 +104,7 @@ hr,.divider{border-color:var(--line)}
 <ul>
 <li><b>FormSubmit</b> (formsubmit.co) – usługa, która przekazuje treść formularza na mój adres e-mail i wysyła Ci potwierdzenie zamówienia,</li>
 <li><b>Google</b> (Gmail) – dostawca mojej skrzynki e-mail,</li>
+<li><b>Google</b> (Gemini API) – usługa, która tworzy odpowiedzi asystenta w czacie na stronie (szczegóły w punkcie 12),</li>
 <li><b>Cloudflare</b> – dostawca hostingu, na którym działa ta strona, bazy danych, w której zapisuję zamówienia z formularza (moja lista zamówień, dostępna tylko dla mnie), oraz anonimowych statystyk odwiedzin. Do ochrony przed spamem zapisuję przy zamówieniu jedynie zaszyfrowany skrót adresu IP (nie da się z niego odczytać adresu).</li>
 </ul>
 
@@ -137,14 +138,18 @@ hr,.divider{border-color:var(--line)}
 <p>Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany i nie profiluję Twoich danych.</p>
 
 <h2>10. Pliki cookies i pamięć przeglądarki</h2>
-<p>Ta strona nie używa plików cookies ani narzędzi reklamowych. Do liczenia odwiedzin korzysta z Cloudflare Web Analytics – narzędzia, które nie zapisuje niczego w Twojej przeglądarce, nie śledzi Cię między stronami i zbiera tylko zbiorcze dane (np. odwiedzane podstrony, kraj, rodzaj urządzenia). W pamięci Twojej przeglądarki (localStorage) strona zapisuje wyłącznie wybrany język oraz czas wysłania formularza (ochrona przed wielokrotnym wysyłaniem). Czcionki są wczytywane z tego samego serwera co strona. Strona zawiera linki do innych stron – po ich kliknięciu obowiązują zasady prywatności tych stron.</p>
+<p>Ta strona nie używa plików cookies ani narzędzi reklamowych. Do liczenia odwiedzin korzysta z Cloudflare Web Analytics – narzędzia, które nie zapisuje niczego w Twojej przeglądarce, nie śledzi Cię między stronami i zbiera tylko zbiorcze dane (np. odwiedzane podstrony, kraj, rodzaj urządzenia). W pamięci Twojej przeglądarki (localStorage) strona zapisuje wyłącznie wybrany język oraz czas wysłania formularza (ochrona przed wielokrotnym wysyłaniem), a w pamięci sesji (sessionStorage) – historię rozmowy z czatem, która znika po zamknięciu karty. Czcionki są wczytywane z tego samego serwera co strona. Strona zawiera linki do innych stron – po ich kliknięciu obowiązują zasady prywatności tych stron.</p>
 
 <h2>11. Zmiany polityki</h2>
 <p>Polityka może być aktualizowana, np. w razie zmiany usług, z których korzystam. Aktualna wersja jest zawsze dostępna na tej stronie.</p>
+
+<h2 id="czat">12. Czat na stronie</h2>
+<p>Na stronie działa czat z asystentem AI, który odpowiada na pytania o moją ofertę. Treść Twoich wiadomości trafia przez serwer tej strony (Cloudflare) do usługi Gemini API firmy Google, która tworzy odpowiedź. Korzystam z bezpłatnej wersji tej usługi – zgodnie z warunkami Google treść rozmów może być wykorzystywana przez Google do ulepszania usług i przeglądana przez osoby pracujące dla Google. Dlatego <b>nie wpisuj w czacie danych osobowych ani poufnych informacji</b> – do zamówienia służy formularz.</p>
+<p>Nie zapisuję treści rozmów na serwerze. Historia rozmowy jest tylko w Twojej przeglądarce do zamknięcia karty. Do ochrony przed nadużyciami zapisuję dzienną liczbę wiadomości przy zaszyfrowanym skrócie adresu IP (nie da się z niego odczytać adresu); te dane usuwam po 7 dniach. Podstawą jest mój prawnie uzasadniony interes – odpowiadanie na pytania odwiedzających i ochrona strony (art. 6 ust. 1 lit. f RODO). Odpowiedzi asystenta mają charakter informacyjny i mogą zawierać błędy – wiążąca jest wycena, którą przygotowuję osobiście.</p>
 </article>
   <article class="pol pol-en" lang="en">
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 18 November 2026</p>
+<p class="muted">Last updated: 7 December 2026</p>
 
 <h2>1. Who controls your data</h2>
 <p>The controller of your personal data is <b>Mateusz Ryś</b>, who builds websites under the name “Mateusz Ryś – Websites”. For any matter concerning your data, you can contact me:</p>
@@ -172,6 +177,7 @@ hr,.divider{border-color:var(--line)}
 <ul>
 <li><b>FormSubmit</b> (formsubmit.co) – a service that forwards the form contents to my email address and sends you an order confirmation,</li>
 <li><b>Google</b> (Gmail) – my email provider,</li>
+<li><b>Google</b> (Gemini API) – the service that generates the assistant’s replies in the website chat (see section 12),</li>
 <li><b>Cloudflare</b> – the hosting provider that runs this website, the database where I store orders from the form (my order list, accessible only to me), and anonymous visit statistics. To protect against spam I only store a hashed fingerprint of the IP address with an order (the address cannot be read from it).</li>
 </ul>
 
@@ -205,10 +211,14 @@ hr,.divider{border-color:var(--line)}
 <p>I do not make automated decisions about you and I do not profile your data.</p>
 
 <h2>10. Cookies and browser storage</h2>
-<p>This website does not use cookies or any advertising tools. It counts visits with Cloudflare Web Analytics, which stores nothing in your browser, does not track you across websites and only collects aggregated data (e.g. pages visited, country, device type). In your browser's storage (localStorage) the website only keeps your chosen language and the time you sent the form (to prevent repeated submissions). Fonts are loaded from the same server as the website. The website contains links to other sites – once you follow them, their own privacy policies apply.</p>
+<p>This website does not use cookies or any advertising tools. It counts visits with Cloudflare Web Analytics, which stores nothing in your browser, does not track you across websites and only collects aggregated data (e.g. pages visited, country, device type). In your browser's storage (localStorage) the website only keeps your chosen language and the time you sent the form (to prevent repeated submissions), and in session storage (sessionStorage) your chat history, which disappears when you close the tab. Fonts are loaded from the same server as the website. The website contains links to other sites – once you follow them, their own privacy policies apply.</p>
 
 <h2>11. Changes to this policy</h2>
 <p>This policy may be updated, for example if the services I use change. The current version is always available on this website.</p>
+
+<h2 id="chat">12. Website chat</h2>
+<p>This website has a chat with an AI assistant that answers questions about my services. Your messages are sent through this website’s server (Cloudflare) to Google’s Gemini API, which generates the reply. I use the free version of this service – under Google’s terms, chat content may be used by Google to improve its services and may be reviewed by people working for Google. So <b>please do not enter personal data or confidential information in the chat</b> – use the order form for that.</p>
+<p>I do not store chat content on the server. Your chat history is kept only in your browser until you close the tab. To prevent abuse I store the daily number of messages together with a hashed fingerprint of the IP address (the address cannot be read from it), deleted after 7 days. The legal basis is my legitimate interest in answering visitors’ questions and protecting the website (Art. 6(1)(f) GDPR). The assistant’s replies are for information only and may contain mistakes – only a quote I prepare personally is binding.</p>
 </article>
 </main>
 <script>
@@ -224,5 +234,6 @@ hr,.divider{border-color:var(--line)}
   apply();
 })();
 </script>
+<script src="/czat.js" defer></script>
 </body>
 </html>
