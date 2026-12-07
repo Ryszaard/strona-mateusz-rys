@@ -37,8 +37,8 @@ function Nav({ solid }) {
   const [open, setOpen] = useState(false)
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-500 ${
-        solid || open ? 'bg-ink/95 shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur' : 'bg-gradient-to-b from-black/60 to-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+        solid || open ? 'bg-white/90 text-[#0e0f14] shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl' : 'bg-gradient-to-b from-black/60 to-transparent text-white'
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
@@ -46,7 +46,7 @@ function Nav({ solid }) {
           <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] bg-grad text-[14px] font-extrabold">MR</span>
           <span className="leading-tight">
             <span className="block text-[16px] font-bold tracking-tight">Mateusz Ryś</span>
-            <span className="block text-[12px] font-medium text-white/60">Strony internetowe</span>
+            <span className="block text-[12px] font-medium opacity-60">Strony internetowe</span>
           </span>
         </a>
         <nav className="hidden items-center gap-8 lg:flex">
@@ -70,10 +70,10 @@ function Nav({ solid }) {
         </div>
       </div>
       {open && (
-        <div className="border-t border-white/10 bg-ink lg:hidden">
+        <div className="border-t border-black/[0.06] bg-white text-[#0e0f14] lg:hidden">
           <div className="wrap flex flex-col py-3">
             {LINKS.map(([href, label]) => (
-              <a key={href} href={href} className="border-b border-white/10 py-4 text-[16px] font-semibold last:border-0">
+              <a key={href} href={href} className="border-b border-black/[0.06] py-4 text-[16px] font-semibold last:border-0">
                 {label}
               </a>
             ))}

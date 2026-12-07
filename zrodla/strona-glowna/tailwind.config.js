@@ -8,12 +8,12 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        mblue: '#7c5cff',
-        mdark: '#6a48f0',
+        mblue: '#5b3df5',
+        mdark: '#4a2fe0',
         mred: '#e4002b',
         ink: '#0b0d17',
       },
-      backgroundImage: { grad: 'linear-gradient(120deg,#7c5cff 0%,#22d3ee 100%)' },
+      backgroundImage: { grad: 'linear-gradient(120deg,#5b3df5 0%,#0ea5e9 100%)' },
       keyframes: {
         drop: {
           '0%': { transform: 'translateY(-6px)', opacity: 0 },

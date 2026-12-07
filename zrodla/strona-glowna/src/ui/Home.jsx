@@ -11,12 +11,12 @@ const Arrow = () => (
 
 export default function Home() {
   return (
-    <main id="explore" className="bg-ink text-white">
+    <main id="explore" className="bg-white text-[#0e0f14]">
       <section className="wrap py-24 md:py-32">
         <div className="reveal max-w-2xl">
           <p className="kicker text-mblue">Oferta</p>
           <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.02em] md:text-6xl">Wybierz, od czego zaczynamy.</h2>
-          <p className="mt-5 text-[16px] font-light leading-relaxed text-white/65 md:text-[18px]">
+          <p className="mt-5 text-[16px] font-light leading-relaxed text-[#5c6070] md:text-[18px]">
             Każdą stronę projektuję od zera, pod Twoją firmę. Ceny są końcowe i ustalamy je przed rozpoczęciem pracy.
           </p>
         </div>
@@ -26,14 +26,14 @@ export default function Home() {
               key={p.name}
               href="/oferta#cennik"
               className={`reveal group relative flex flex-col rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 ${
-                p.hot ? 'border-mblue/70 bg-mblue/10' : 'border-white/10 bg-white/[0.03] hover:border-white/25'
+                p.hot ? 'border-mblue/40 bg-white shadow-[0_30px_60px_-28px_rgba(91,61,245,0.35)]' : 'border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,18,30,0.04),0_12px_32px_-16px_rgba(16,18,30,0.12)] hover:shadow-[0_22px_48px_-20px_rgba(91,61,245,0.28)]'
               }`}
             >
               {p.hot && <span className="absolute -top-3 left-6 rounded-full bg-mblue px-3 py-1 text-[11px] font-semibold">Najczęściej wybierana</span>}
               <span className="text-[15px] font-semibold">{p.name}</span>
               <span className="mt-3 text-3xl font-bold tracking-tight">{p.price}</span>
-              <span className="mt-3 flex-1 text-[14px] font-light leading-relaxed text-white/60">{p.desc}</span>
-              <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-white/80 group-hover:text-white">
+              <span className="mt-3 flex-1 text-[14px] font-light leading-relaxed text-[#5c6070]">{p.desc}</span>
+              <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-mblue">
                 Szczegóły <Arrow />
               </span>
             </a>
@@ -41,36 +41,36 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-white/10">
+      <section className="border-t border-black/[0.06] bg-[#f7f7fa]">
         <div className="wrap grid items-center gap-10 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
           <div className="reveal">
             <p className="kicker text-mblue">Jak to działa</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.02em] md:text-5xl">Ty opisujesz pomysł.<br />Ja buduję stronę.</h2>
-            <p className="mt-5 max-w-xl text-[16px] font-light leading-relaxed text-white/65">
+            <p className="mt-5 max-w-xl text-[16px] font-light leading-relaxed text-[#5c6070]">
               Wypełniasz krótki formularz: dane firmy, logo, inspiracje i kolory. Ustalamy szczegóły i cenę, a Ty dostajesz gotową stronę, którą sam umieszczasz w internecie.
             </p>
           </div>
           <div className="reveal flex flex-col gap-3">
             <a href="/oferta#zamow" className="btn-primary">Opisz swoją stronę <Arrow /></a>
-            <a href="/oferta" className="btn-light">Pełna oferta, realizacje i o mnie</a>
+            <a href="/oferta" className="btn-dark">Pełna oferta, realizacje i o mnie</a>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-white/10 py-10 text-[12px] leading-relaxed text-white/45">
+      <footer className="border-t border-black/[0.06] py-10 text-[12px] leading-relaxed text-[#7a7f8f]">
         <div className="wrap grid gap-6 md:grid-cols-[1fr_2fr]">
           <div>
-            <p className="text-[14px] font-semibold text-white">Mateusz Ryś – Strony internetowe</p>
+            <p className="text-[14px] font-semibold text-[#0e0f14]">Mateusz Ryś – Strony internetowe</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-              <a className="hover:text-white" href="/oferta">Oferta</a>
-              <a className="hover:text-white" href="/oferta#kontakt">Kontakt</a>
-              <a className="hover:text-white" href="/polityka-prywatnosci">Polityka prywatności</a>
+              <a className="hover:text-[#0e0f14]" href="/oferta">Oferta</a>
+              <a className="hover:text-[#0e0f14]" href="/oferta#kontakt">Kontakt</a>
+              <a className="hover:text-[#0e0f14]" href="/polityka-prywatnosci">Polityka prywatności</a>
             </p>
           </div>
           <p>
             Zdjęcie samochodu: Damian B Oh,{' '}
-            <a className="underline hover:text-white" href="https://commons.wikimedia.org/wiki/Category:BMW_M4_(G82)">Wikimedia Commons</a>, licencja{' '}
-            <a className="underline hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zdjęcie przycięte, wycięte z tła, z korektą kolorów i podmienioną tablicą. Strona jest pokazem moich możliwości i nie jest powiązana z BMW AG. BMW i M4 są znakami towarowymi BMW AG.
+            <a className="underline hover:text-[#0e0f14]" href="https://commons.wikimedia.org/wiki/Category:BMW_M4_(G82)">Wikimedia Commons</a>, licencja{' '}
+            <a className="underline hover:text-[#0e0f14]" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zdjęcie przycięte, wycięte z tła, z korektą kolorów i podmienioną tablicą. Strona jest pokazem moich możliwości i nie jest powiązana z BMW AG. BMW i M4 są znakami towarowymi BMW AG.
           </p>
         </div>
       </footer>
