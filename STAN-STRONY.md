@@ -46,5 +46,8 @@
 - Wersja angielska pod /en/ (hreflang), przycisk PL/EN przenosi między adresami.
 - favicon.ico.
 
+## Co zrobiliśmy (07.12.2026)
+- Czat z asystentem AI (Gemini, darmowy klucz) na wszystkich stronach: okienko `czat.js`, serwer `functions/api/czat.js`, wiedza z `llms.txt`, limity dzienne, punkt 12 w polityce prywatności.
+
 ## Następny krok
 Strona gotowa do ogłoszenia. Za kilka dni: Search Console (czy mapa strony pobrana). Na bieżąco: dodawać realizacje i prawdziwe opinie klientów.
