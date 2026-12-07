@@ -183,8 +183,8 @@
   // Dyktowanie: rozpoznawanie mowy w przeglądarce (Web Speech API). Strona dostaje tylko tekst.
   const mic = box.querySelector('#cz-mic');
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = null;
-  function stopMic() { if (rec) { try { rec.stop(); } catch (e) {} } }
+  let rec = null, recStopped = false;
+  function stopMic() { if (rec) { recStopped = true; try { rec.stop(); } catch (e) {} } }
   if (SR) {
     mic.hidden = false;
     mic.onclick = () => {
@@ -194,7 +194,7 @@
       r.lang = EN ? 'en-US' : 'pl-PL';
       r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
       const base = input.value.trim() ? input.value.trim() + ' ' : '';
-      let heard = false, err = '';
+      let heard = false, err = ''; recStopped = false;
       r.onresult = e => {
         let t = '';
         for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
@@ -206,7 +206,7 @@
       r.onend = () => {
         rec = null; mic.classList.remove('rec'); labels();
         if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(err)) bubble('cz-err', T.micErr);
-        else if (!heard && err !== 'aborted') bubble('cz-err', T.micNone);
+        else if (!heard && !recStopped && err !== 'aborted') bubble('cz-err', T.micNone);
         input.focus();
       };
       rec = r; mic.classList.add('rec'); labels();
