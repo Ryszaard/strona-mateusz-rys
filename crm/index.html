@@ -64,6 +64,27 @@ td .sub{color:var(--muted);font-size:13px}
 .msg{padding:14px 16px;border-radius:12px;margin-bottom:16px;border:1px solid}
 .msg.err{border-color:#f8717166;background:#f8717114;color:#fecaca}
 .hidden{display:none!important}
+/* opinie */
+.rev-head{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:44px 0 14px}
+.rev-head h2{font-size:22px}
+.rev-link{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.rev-link code{color:var(--text);font-size:14px}
+.revs{display:grid;gap:12px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rev.st-nowa-b{border-color:#7c5cff88}
+.rev-top{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.stars{color:var(--warn);letter-spacing:2px}
+.rev-who b{font-weight:700}
+.rev-who span{color:var(--muted);font-size:13px}
+.rev-date{color:var(--muted);font-size:12.5px;margin-left:auto}
+.rev-text{white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
+.rev-mail{color:var(--muted);font-size:13px;margin-bottom:10px}
+.rev-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rev-actions .btn{padding:7px 13px;font-size:13px}
+.st-nowa{color:#c4b5fd;border-color:#7c5cff66;background:#7c5cff1f}
+.st-zatwierdzona{color:#0b0d17;border-color:var(--ok);background:var(--ok)}
+.st-ukryta{color:#9aa1bd;border-color:#9aa1bd44;background:transparent}
+.rev-edit textarea{margin-bottom:8px}
 /* panel boczny */
 .shade{position:fixed;inset:0;background:#0008;z-index:20;opacity:0;pointer-events:none;transition:.2s}
 .shade.on{opacity:1;pointer-events:auto}
@@ -108,6 +129,7 @@ td .sub{color:var(--muted);font-size:13px}
     <div class="logo">CRM <span>Mateusz Ryś</span></div>
     <button class="btn btn-primary" id="addBtn" type="button">+ Dodaj zamówienie</button>
     <a class="btn" id="csvBtn" href="/api/crm/export.csv">Eksport CSV</a>
+    <a class="btn" href="#opinie" id="revBtn">Opinie</a>
     <span class="who" id="who"></span>
     <a class="btn" href="/cdn-cgi/access/logout">Wyloguj</a>
   </div>
@@ -125,6 +147,16 @@ td .sub{color:var(--muted);font-size:13px}
   <div class="chips" id="chips"></div>
 
   <div id="list"></div>
+
+  <section id="opinie">
+    <div class="rev-head">
+      <h2>Opinie klientów</h2>
+      <button class="btn" id="revRefresh" type="button">Odśwież</button>
+    </div>
+    <div class="rev-link">Link dla klienta, żeby zostawił opinię: <code id="revUrl">https://mateuszrys.pl/opinia</code> <button class="btn" id="revCopy" type="button">Kopiuj</button></div>
+    <div class="msg err hidden" id="revErr"></div>
+    <div class="revs" id="revs"></div>
+  </section>
 </main>
 
 <div class="shade" id="shade"></div>
@@ -360,6 +392,57 @@ td .sub{color:var(--muted);font-size:13px}
   $('refresh').addEventListener('click', load);
   $('q').addEventListener('input', function (e) { state.q = e.target.value.trim(); render(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+
+
+  // ---------- opinie ----------
+  var REV_STATUS = { nowa: 'Nowa – czeka', zatwierdzona: 'Na stronie', ukryta: 'Ukryta' };
+  function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
+  function loadReviews() {
+    return api('reviews').then(function (j) { $('revErr').classList.add('hidden'); renderReviews(j.reviews); })
+      .catch(function (e) { var x = $('revErr'); x.textContent = e.message; x.classList.remove('hidden'); });
+  }
+  function revAction(id, body, method) {
+    return api('reviews/' + id, { method: method || 'PATCH', body: body }).then(loadReviews)
+      .catch(function (e) { var x = $('revErr'); x.textContent = e.message; x.classList.remove('hidden'); });
+  }
+  function renderReviews(list) {
+    var box = $('revs'); box.textContent = '';
+    var fresh = list.filter(function (r) { return r.status === 'nowa'; }).length;
+    $('revBtn').textContent = fresh ? 'Opinie (' + fresh + ' nowe)' : 'Opinie';
+    if (!list.length) { box.appendChild(el('div', { cls: 'empty', text: 'Nie ma jeszcze opinii. Wyślij klientowi link powyżej – jego opinia pojawi się tutaj, a na stronie dopiero po zatwierdzeniu.' })); return; }
+    list.forEach(function (r) {
+      var who = el('div', { cls: 'rev-who' }, [el('b', { text: r.name }), document.createTextNode(' '), el('span', { text: [r.company, r.city].filter(Boolean).join(' · ') })]);
+      var card = el('div', { cls: 'rev' + (r.status === 'nowa' ? ' st-nowa-b' : '') }, [
+        el('div', { cls: 'rev-top' }, [el('span', { cls: 'stars', text: stars(r.rating) }), who, el('span', { cls: 'st st-' + r.status, text: REV_STATUS[r.status] || r.status }), el('span', { cls: 'rev-date', text: date(r.created_at) + (r.lang === 'en' ? ' · EN' : '') })]),
+        el('div', { cls: 'rev-text', text: r.text }),
+        r.email ? el('div', { cls: 'rev-mail', text: 'E-mail (niepublikowany): ' + r.email }) : null
+      ]);
+      var acts = el('div', { cls: 'rev-actions' });
+      if (r.status !== 'zatwierdzona') { var ok = el('button', { cls: 'btn btn-primary', type: 'button', text: 'Zatwierdź – pokaż na stronie' }); ok.addEventListener('click', function () { revAction(r.id, { status: 'zatwierdzona' }); }); acts.appendChild(ok); }
+      if (r.status !== 'ukryta') { var hide = el('button', { cls: 'btn', type: 'button', text: r.status === 'zatwierdzona' ? 'Zdejmij ze strony' : 'Ukryj' }); hide.addEventListener('click', function () { revAction(r.id, { status: 'ukryta' }); }); acts.appendChild(hide); }
+      var edit = el('button', { cls: 'btn', type: 'button', text: 'Popraw literówki' });
+      edit.addEventListener('click', function () {
+        var ta = el('textarea'); ta.value = r.text;
+        var save = el('button', { cls: 'btn btn-primary', type: 'button', text: 'Zapisz' });
+        var wrap = el('div', { cls: 'rev-edit' }, [ta, save]);
+        save.addEventListener('click', function () { revAction(r.id, { text: ta.value }); });
+        card.replaceChild(wrap, card.querySelector('.rev-text')); edit.disabled = true; ta.focus();
+      });
+      acts.appendChild(edit);
+      var del = el('button', { cls: 'btn btn-danger', type: 'button', text: 'Usuń' });
+      del.addEventListener('click', function () { if (confirm('Usunąć tę opinię na zawsze?')) revAction(r.id, null, 'DELETE'); });
+      acts.appendChild(del);
+      card.appendChild(acts);
+      box.appendChild(card);
+    });
+  }
+  $('revRefresh').addEventListener('click', loadReviews);
+  $('revCopy').addEventListener('click', function () {
+    var t = $('revUrl').textContent, b = $('revCopy');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Skopiowano ✓'; }, function () { b.textContent = 'Zaznacz i skopiuj ręcznie'; });
+    setTimeout(function () { b.textContent = 'Kopiuj'; }, 2500);
+  });
+  loadReviews();
 
   api('me').then(function (j) { if (j.email) $('who').textContent = 'Zalogowany: ' + j.email; }).catch(function () {});
   load();

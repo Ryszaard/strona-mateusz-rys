@@ -425,6 +425,46 @@ input,select,textarea{color:#0e0f14}
 input::placeholder,textarea::placeholder{color:#9a9eac}
 ::selection{background:#5b3df5;color:#fff}
 footer{background:#f7f7fa}
+/* OPINIE */
+#opinie{padding-top:40px}
+.rev-summary{display:flex;align-items:center;justify-content:center;gap:10px;margin:-20px 0 30px;color:var(--muted);font-size:15px}
+.rev-summary b{color:var(--text);font-size:22px;font-family:Sora,sans-serif}
+.rev-stars{color:#f5a524;letter-spacing:2px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:34px}
+.rev-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(16,18,30,.04),0 12px 32px -16px rgba(16,18,30,.12)}
+.rev-card p{font-size:15.5px;line-height:1.65;white-space:pre-line;word-break:break-word}
+.rev-card footer{background:none;display:flex;align-items:center;gap:12px;margin-top:auto;padding:0;border:0}
+.rev-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#5b3df5,#0ea5e9);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.rev-card footer b{display:block;font-size:15px;color:var(--text)}
+.rev-grid:empty{display:none}
+.rev-card footer div span{color:var(--muted);font-size:13px}
+#opinie [hidden]{display:none!important}
+.rev-more{display:block;margin:-14px auto 30px}
+.rev-empty{max-width:640px;margin:0 auto 30px;text-align:center;padding:34px 26px;border:1px dashed #c9cad6;border-radius:var(--r);background:#fafafc}
+.rev-empty .rev-stars{font-size:22px;display:block;margin-bottom:10px;color:#d6d7e0}
+.rev-empty p{color:var(--muted)}
+.rev-cta{text-align:center}
+.rev-form{max-width:720px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;text-align:left;box-shadow:0 1px 2px rgba(16,18,30,.04),0 12px 32px -16px rgba(16,18,30,.12)}
+.rev-form[hidden]{display:none}
+.rev-form h3{font-size:22px;margin-bottom:6px}
+.rev-form > p{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.rev-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.star-pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.star-pick input{position:absolute;opacity:0;pointer-events:none}
+.star-pick label{font-size:34px;line-height:1;color:#d6d7e0;cursor:pointer;margin:0;transition:color .15s,transform .15s}
+.star-pick label:hover,.star-pick label:hover ~ label,.star-pick input:checked ~ label{color:#f5a524}
+.star-pick label:hover{transform:scale(1.12)}
+.star-pick input:focus-visible + label{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.rev-form .check{margin:6px 0 4px}
+.rev-form .err-msg.on{display:block}
+.rev-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.rev-status{font-size:14px;color:var(--muted)}
+.rev-status.err{color:var(--err)}
+.rev-thanks{text-align:center;padding:10px 0}
+.rev-thanks .rev-stars{font-size:30px;display:block;margin-bottom:8px}
+.rev-thanks h3{margin-bottom:6px}
+.rev-thanks p{color:var(--muted)}
+@media(max-width:640px){.rev-row{grid-template-columns:1fr}.rev-form{padding:24px 18px}.rev-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -436,6 +476,7 @@ footer{background:#f7f7fa}
       <a href="#oferta">Oferta</a>
       <a href="#realizacje">Realizacje</a>
       <a href="#o-mnie">O mnie</a>
+      <a href="#opinie">Opinie</a>
       <a href="#proces">Jak działam</a>
       <a href="#cennik">Cennik</a>
       <a href="#faq">Pytania</a>
@@ -543,6 +584,59 @@ footer{background:#f7f7fa}
       </ul>
       <a href="#zamow" class="btn btn-primary">Porozmawiajmy o Twojej stronie →</a>
     </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section id="opinie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Opinie</span>
+      <h2>Co mówią <span class="grad-text">moi klienci</span></h2>
+      <p>Prawdziwe opinie osób, dla których zrobiłem stronę. Każdą czytam osobiście.</p>
+    </div>
+    <div class="rev-summary" id="revSummary" hidden><span class="rev-stars" id="revSumStars" aria-hidden="true">★★★★★</span><b id="revAvg"></b><span id="revCount"></span></div>
+    <div class="rev-grid" id="revGrid" data-no-i18n></div>
+    <button type="button" class="btn btn-ghost rev-more" id="revMore" hidden>Pokaż więcej opinii</button>
+    <div class="rev-empty reveal" id="revEmpty">
+      <span class="rev-stars" aria-hidden="true">★★★★★</span>
+      <p>Moja działalność dopiero się rozkręca, więc opinie dopiero się tu pojawią. Jeśli zrobiłem dla Ciebie stronę – Twoja opinia może być pierwsza.</p>
+    </div>
+    <div class="rev-cta">
+      <button type="button" class="btn btn-primary" id="revOpen" aria-expanded="false" aria-controls="revForm">Zostaw opinię ★</button>
+    </div>
+
+    <form class="rev-form" id="revForm" novalidate hidden>
+      <h3>Twoja opinia</h3>
+      <p>Opinia pojawi się na stronie po moim zatwierdzeniu, zwykle w ciągu jednego dnia.</p>
+      <div class="hp" aria-hidden="true"><label>Zostaw to pole puste <input type="text" id="revHp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field" role="group" aria-labelledby="revRateLbl">
+        <label id="revRateLbl">Ocena <span class="req">*</span></label>
+        <div class="star-pick" id="revStars">
+          <input type="radio" name="rating" id="rs5" value="5"><label for="rs5" aria-label="5 gwiazdek">★</label>
+          <input type="radio" name="rating" id="rs4" value="4"><label for="rs4" aria-label="4 gwiazdki">★</label>
+          <input type="radio" name="rating" id="rs3" value="3"><label for="rs3" aria-label="3 gwiazdki">★</label>
+          <input type="radio" name="rating" id="rs2" value="2"><label for="rs2" aria-label="2 gwiazdki">★</label>
+          <input type="radio" name="rating" id="rs1" value="1"><label for="rs1" aria-label="1 gwiazdka">★</label>
+        </div>
+        <div class="err-msg" id="revRateErr">Wybierz ocenę</div>
+      </div>
+      <div class="field"><label for="revText">Twoja opinia <span class="req">*</span></label><textarea id="revText" maxlength="1500" placeholder="Jak przebiegła współpraca? Co Ci się podobało w stronie?"></textarea><div class="err-msg">Napisz kilka zdań (min. 20 znaków)</div></div>
+      <div class="rev-row">
+        <div class="field"><label for="revName">Imię <span class="req">*</span></label><input id="revName" type="text" maxlength="60" placeholder="np. Anna K." autocomplete="given-name"><div class="err-msg">Podaj imię</div></div>
+        <div class="field"><label for="revCompany">Firma</label><input id="revCompany" type="text" maxlength="80" placeholder="np. Salon Fryzjerski Anna"></div>
+      </div>
+      <div class="rev-row">
+        <div class="field"><label for="revCity">Miasto</label><input id="revCity" type="text" maxlength="60" placeholder="np. Rybnik"></div>
+        <div class="field"><label for="revEmail">E-mail</label><input id="revEmail" type="email" maxlength="254" placeholder="nie będzie widoczny na stronie" autocomplete="email"><div class="err-msg">Podaj poprawny adres e-mail</div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="revConsent"> <span>Zgadzam się na publikację mojej opinii na stronie mateuszrys.pl razem z imieniem, firmą i miastem, jeśli je podałem(-am). Więcej w <a href="polityka-prywatnosci.html" class="pol-link">polityce prywatności</a>. <span class="req" style="color:var(--accent2)">*</span></span></label>
+      <div class="err-msg" id="revConsentErr" style="margin-left:29px">Zaznacz zgodę, aby wysłać opinię</div>
+      <div class="rev-actions">
+        <button type="submit" class="btn btn-primary" id="revSend">Wyślij opinię</button>
+        <span class="rev-status" id="revStatus" role="status"></span>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -896,6 +990,9 @@ footer{background:#f7f7fa}
 
 <h3>11. Zmiany polityki</h3>
 <p>Polityka może być aktualizowana, np. w razie zmiany usług, z których korzystam. Aktualna wersja jest zawsze dostępna na tej stronie.</p>
+<h3>12. Opinie klientów</h3>
+<p>Na stronie z ofertą możesz zostawić opinię o współpracy. Zapisuję w bazie danych na Cloudflare: ocenę, treść opinii, imię, a jeśli je podasz – nazwę firmy, miasto i adres e-mail, oraz zaszyfrowany skrót adresu IP (ochrona przed spamem, nie da się z niego odczytać adresu). Opinia pojawia się na stronie dopiero po moim zatwierdzeniu i jest widoczna razem z imieniem oraz – jeśli je podasz – firmą i miastem. <b>Adresu e-mail nie publikuję</b>; służy mi tylko do ewentualnego kontaktu w sprawie opinii.</p>
+<p>Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Możesz ją w każdej chwili wycofać, pisząc na <a href="mailto:mateuszrys1805@gmail.com">mateuszrys1805@gmail.com</a> – wtedy usunę opinię ze strony i z bazy. Wycofanie zgody nie wpływa na zgodność z prawem publikacji przed jej wycofaniem. Opinie przechowuję, dopóki są opublikowane albo do wycofania zgody; opinie niezatwierdzone usuwam najpóźniej po 12 miesiącach.</p>
 </div>
     <div class="pol pol-en" lang="en">
 <h2 class="pol-title">Privacy policy</h2>
@@ -964,6 +1061,9 @@ footer{background:#f7f7fa}
 
 <h3>11. Changes to this policy</h3>
 <p>This policy may be updated, for example if the services I use change. The current version is always available on this website.</p>
+<h3>12. Customer reviews</h3>
+<p>On the services page you can leave a review of our work together. I store in a database on Cloudflare: your rating, the review text, your first name and – if you provide them – your company name, city and email address, plus a hashed fingerprint of your IP address (spam protection; the address cannot be read from it). A review appears on the site only after I approve it and is shown with your first name and – if provided – your company and city. <b>I never publish your email address</b>; I use it only to contact you about your review if needed.</p>
+<p>The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by emailing <a href="mailto:mateuszrys1805@gmail.com">mateuszrys1805@gmail.com</a> – I will then remove the review from the site and the database. Withdrawing consent does not affect the lawfulness of publication before withdrawal. I keep reviews while they are published or until you withdraw consent; unapproved reviews are deleted after 12 months at the latest.</p>
 </div>
   </div>
 </div>
@@ -1244,6 +1344,45 @@ footer{background:#f7f7fa}
 <script>
 (function(){
   const EN = {
+    "Opinie": "Reviews",
+    "Co mówią": "What my",
+    "moi klienci": "clients say",
+    "Prawdziwe opinie osób, dla których zrobiłem stronę. Każdą czytam osobiście.": "Genuine reviews from people I've built websites for. I read every one personally.",
+    "Pokaż więcej opinii": "Show more reviews",
+    "Moja działalność dopiero się rozkręca, więc opinie dopiero się tu pojawią. Jeśli zrobiłem dla Ciebie stronę – Twoja opinia może być pierwsza.": "My business is just getting started, so reviews will appear here soon. If I've built a website for you, yours could be the first.",
+    "Zostaw opinię ★": "Leave a review ★",
+    "Twoja opinia": "Your review",
+    "Opinia pojawi się na stronie po moim zatwierdzeniu, zwykle w ciągu jednego dnia.": "Your review will appear on the site once I approve it, usually within a day.",
+    "Ocena": "Rating",
+    "Wybierz ocenę": "Choose a rating",
+    "5 gwiazdek": "5 stars",
+    "4 gwiazdki": "4 stars",
+    "3 gwiazdki": "3 stars",
+    "2 gwiazdki": "2 stars",
+    "1 gwiazdka": "1 star",
+    "Jak przebiegła współpraca? Co Ci się podobało w stronie?": "How was working together? What did you like about your website?",
+    "Napisz kilka zdań (min. 20 znaków)": "Write a few sentences (at least 20 characters)",
+    "Imię": "First name",
+    "np. Anna K.": "e.g. Anna K.",
+    "Podaj imię": "Enter your name",
+    "np. Salon Fryzjerski Anna": "e.g. Anna's Hair Salon",
+    "Miasto": "City",
+    "np. Rybnik": "e.g. Rybnik",
+    "nie będzie widoczny na stronie": "won't be shown on the site",
+    "Zgadzam się na publikację mojej opinii na stronie mateuszrys.pl razem z imieniem, firmą i miastem, jeśli je podałem(-am). Więcej w": "I agree to my review being published on mateuszrys.pl together with my name, company and city, if provided. More in the",
+    "polityce prywatności": "privacy policy",
+    "Zaznacz zgodę, aby wysłać opinię": "Tick the consent box to send your review",
+    "Wyślij opinię": "Send review",
+    "Wysyłam…": "Sending…",
+    "Dziękuję za opinię!": "Thank you for your review!",
+    "Pojawi się na stronie, gdy ją zatwierdzę – zwykle w ciągu jednego dnia.": "It will appear on the site once I approve it – usually within a day.",
+    "Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz na mateuszrys1805@gmail.com.": "Couldn't send it. Please try again shortly or email mateuszrys1805@gmail.com.",
+    "Za dużo prób – spróbuj ponownie za godzinę.": "Too many attempts – please try again in an hour.",
+    "Popraw zaznaczone pola.": "Please fix the highlighted fields.",
+    "W treści może być najwyżej jeden link.": "The review can contain at most one link.",
+    "opinia": "review",
+    "opinie": "reviews",
+    "opinii": "reviews",
     "Mateusz Ryś – Strony internetowe": "Mateusz Ryś – Websites",
     "Nowoczesne strony internetowe dla firm: strona promocyjna 799 zł, wizytówka 1490 zł, odświeżenie od 990 zł. Ceny końcowe, bez VAT. Indywidualny projekt i wersja na telefon.": "Modern websites for businesses: promo page 799 PLN, business card site 1490 PLN, refresh from 990 PLN. Final prices, no VAT added. Custom design, mobile-friendly.",
     "Strony internetowe": "Websites",
@@ -1616,6 +1755,7 @@ footer{background:#f7f7fa}
   apply();
 })();
 </script>
+<script src="/opinie.js" defer></script>
 <script src="/czat.js" defer></script>
 </body>
 </html>

@@ -6,8 +6,12 @@
 //   PATCH  /api/crm/orders/:id         – zmień status, cenę, notatki, dane klienta
 //   DELETE /api/crm/orders/:id         – usuń zamówienie (np. testowe)
 //   GET    /api/crm/export.csv         – eksport do CSV (Excel)
+//   GET    /api/crm/reviews            – opinie klientów (wszystkie)
+//   PATCH  /api/crm/reviews/:id        – zatwierdź / ukryj / popraw opinię
+//   DELETE /api/crm/reviews/:id        – usuń opinię
 import { verifyAccess } from '../../../lib/access.js';
 import { json, STATUSES, PACKAGES, cleanText, isEmail, orderNumber } from '../../../lib/orders.js';
+import { ensureReviews, REVIEW_STATUSES } from '../../../lib/reviews.js';
 
 const LIST_COLS = 'id, number, created_at, updated_at, status, source, lang, name, company, email, phone, package, price_range, agreed_price';
 
@@ -77,6 +81,43 @@ export async function handle(request, env, path, user = {}) {
         'Cache-Control': 'no-store',
       },
     });
+  }
+
+  if (path === 'reviews' && method === 'GET') {
+    await ensureReviews(env.DB);
+    const { results } = await env.DB.prepare(
+      'SELECT id, created_at, approved_at, status, lang, name, company, city, rating, text, email FROM reviews ORDER BY id DESC LIMIT 500'
+    ).all();
+    return json({ ok: true, reviews: results, statuses: REVIEW_STATUSES });
+  }
+
+  const rm = path.match(/^reviews\/(\d+)$/);
+  if (rm) {
+    await ensureReviews(env.DB);
+    const id = Number(rm[1]);
+    if (method === 'PATCH') {
+      let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad-json' }, 400); }
+      const sets = []; const args = [];
+      if ('status' in b) {
+        if (!REVIEW_STATUSES.includes(b.status)) return json({ ok: false, error: 'status' }, 422);
+        sets.push('status = ?'); args.push(b.status);
+        if (b.status === 'zatwierdzona') sets.push("approved_at = COALESCE(approved_at, strftime('%Y-%m-%dT%H:%M:%SZ','now'))");
+      }
+      if ('name' in b) { const n = cleanText(b.name, 60); if (n.length < 2) return json({ ok: false, error: 'name' }, 422); sets.push('name = ?'); args.push(n); }
+      if ('company' in b) { sets.push('company = ?'); args.push(cleanText(b.company, 80) || null); }
+      if ('city' in b) { sets.push('city = ?'); args.push(cleanText(b.city, 60) || null); }
+      if ('text' in b) { const t = cleanText(b.text, 1500); if (t.length < 5) return json({ ok: false, error: 'text' }, 422); sets.push('text = ?'); args.push(t); }
+      if ('rating' in b) { const r = Number(b.rating); if (!Number.isInteger(r) || r < 1 || r > 5) return json({ ok: false, error: 'rating' }, 422); sets.push('rating = ?'); args.push(r); }
+      if (!sets.length) return json({ ok: false, error: 'nothing' }, 400);
+      const r = await env.DB.prepare(`UPDATE reviews SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id).run();
+      if (!r.meta.changes) return json({ ok: false, error: 'not-found' }, 404);
+      return json({ ok: true });
+    }
+    if (method === 'DELETE') {
+      const r = await env.DB.prepare('DELETE FROM reviews WHERE id = ?').bind(id).run();
+      if (!r.meta.changes) return json({ ok: false, error: 'not-found' }, 404);
+      return json({ ok: true });
+    }
   }
 
   const m = path.match(/^orders\/(\d+)$/);

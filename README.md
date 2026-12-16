@@ -131,3 +131,10 @@ albo do panelu hostingu. W kodzie wyłącznie nazwa zmiennej.
 - Limity: 40 wiadomości dziennie z jednego IP, 400 łącznie (tabela `chat_usage` w D1 `crm`, tworzy się sama, czyszczona po 7 dniach). Treści rozmów nie są zapisywane.
 - Darmowy Gemini: Google może używać treści rozmów do ulepszania usług – opisane w polityce prywatności (punkt 12).
 - Wyłączenie czatu: usuń `GEMINI_API_KEY` (okienko pokaże „chwilowo niedostępny”) albo usuń linię `<script src="/czat.js"...>` ze stron.
+
+## Opinie klientów
+
+- Sekcja „Opinie” na /oferta (i /en/). Klient wypełnia formularz → `POST /api/opinie` → tabela `reviews` w bazie D1 `crm` (tworzy się sama) ze statusem „nowa”.
+- Na stronie widać tylko opinie zatwierdzone w CRM (/crm → sekcja „Opinie klientów”: Zatwierdź, Zdejmij ze strony, Popraw literówki, Usuń). E-mail klienta nigdy nie jest publikowany.
+- Link do wysłania klientom: https://mateuszrys.pl/opinia (po angielsku: /en/review) – otwiera od razu formularz.
+- Pliki: `opinie.js`, `functions/api/opinie.js`, `lib/reviews.js`. Nie wpisuj opinii wymyślonych – tylko prawdziwe, od klientów.
