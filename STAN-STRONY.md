@@ -51,3 +51,9 @@
 
 ## Następny krok
 Strona gotowa do ogłoszenia. Za kilka dni: Search Console (czy mapa strony pobrana). Na bieżąco: dodawać realizacje i prawdziwe opinie klientów.
+
+## Co zrobiliśmy (17.12.2026) – ponowne indeksowanie
+- sitemap.xml: daty lastmod 2026-12-17 (nowy cennik). robots.txt: dopisane Amazonbot, DuckAssistBot, meta-externalagent, MistralAI-User, GoogleOther, YouBot.
+- Google Search Console: mapa przesłana ponownie (odczytana 17.12, 10 stron); prośba o zindeksowanie: /, /oferta, /strona-wizytowka, /odswiezenie-strony, /en/, /blog/ile-kosztuje-strona-internetowa. /strona-promocyjna odrzucona (limit dzienny) – zgłosić jutro. Indeks: 11 stron.
+- Bing Webmaster Tools (konto Google mateuszrys1805): mapa przesłana, 11 adresów przez URL Submission + IndexNow (POST, 200).
+- Do sprawdzenia: Cloudflare → Security → Bots, czy „Block AI bots” / AI Crawl Control nie blokuje botów AI (wymaga klucza bezpieczeństwa).
