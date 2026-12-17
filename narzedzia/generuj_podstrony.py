@@ -18,9 +18,9 @@ PROVIDER = {"@type": "ProfessionalService", "name": "Mateusz Ryś – Strony int
 PUBLISHED = "2026-11-20"
 
 SERVICES = [
-    ("/strona-promocyjna", "Strona promocyjna", "799 zł – jedna strona pod jedną usługę lub promocję"),
-    ("/strona-wizytowka", "Strona wizytówka", "1490 zł – profesjonalna strona firmy, do 5 podstron"),
-    ("/odswiezenie-strony", "Odświeżenie strony", "od 990 zł – nowy wygląd starej strony"),
+    ("/strona-promocyjna", "Strona promocyjna", "1190 zł – jedna strona pod jedną usługę lub promocję"),
+    ("/strona-wizytowka", "Strona wizytówka", "1990 zł – profesjonalna strona firmy, do 5 podstron"),
+    ("/odswiezenie-strony", "Odświeżenie strony", "od 1490 zł – nowy wygląd starej strony"),
 ]
 
 
@@ -177,9 +177,9 @@ WSPOLNE = '''<li>Indywidualny projekt – bez gotowych, oklepanych szablonów</l
 PAGES = {}
 
 PAGES['strona-promocyjna.html'] = service_page(
-    '/strona-promocyjna', 'Strona promocyjna', 799,
-    'Strona promocyjna (landing page) za 799 zł – Mateusz Ryś',
-    'Strona promocyjna (landing page) dla firm za 799 zł, cena końcowa bez VAT: jedna przewijana strona pod konkretną usługę, promocję lub wydarzenie. Indywidualny projekt, wersja na telefon, 2 rundy poprawek.',
+    '/strona-promocyjna', 'Strona promocyjna', 1190,
+    'Strona promocyjna (landing page) za 1190 zł – Mateusz Ryś',
+    'Strona promocyjna (landing page) dla firm za 1190 zł, cena końcowa bez VAT: jedna przewijana strona pod konkretną usługę, promocję lub wydarzenie. Indywidualny projekt, wersja na telefon, 2 rundy poprawek.',
     'Jedna krótka, przewijana strona pod konkretną usługę, promocję lub wydarzenie. Skupiona na jednym celu: żeby klient zadzwonił, zapisał się albo kupił.',
     f'''<h2>Dla kogo jest strona promocyjna?</h2>
 <p>Strona promocyjna – często nazywana <em>landing page</em> – to dobry wybór, gdy chcesz wypromować <strong>jedną rzecz</strong>, a nie całą firmę. Na przykład:</p>
@@ -202,15 +202,15 @@ PAGES['strona-promocyjna.html'] = service_page(
 <h2>Dlaczego jedna strona działa lepiej niż cała witryna?</h2>
 <p>Klient, który trafia na stronę z reklamy, ma mało czasu i jedną konkretną potrzebę. Strona promocyjna nie rozprasza go menu i podstronami – prowadzi go od nagłówka, przez najważniejsze korzyści, do jednego przycisku. Dzięki temu łatwiej zamienić odwiedzających w telefony i zapytania.</p>''',
     [("Czym różni się strona promocyjna od strony wizytówki?", "Strona promocyjna mówi o jednej rzeczy – usłudze, promocji albo wydarzeniu – i prowadzi do jednego działania. Strona wizytówka przedstawia całą firmę: ofertę, informacje o firmie, galerię i kontakt. Więcej przeczytasz w artykule <a href=\"/blog/strona-wizytowka-czy-promocyjna\">Strona wizytówka czy strona promocyjna – co wybrać?</a>"),
-     ("Ile kosztuje strona promocyjna?", "799 zł. To cena końcowa – nie doliczam VAT. W cenie są 2 rundy poprawek. Cena nie obejmuje domeny i hostingu; publikację strony możesz zlecić mnie za 149 zł."),
+     ("Ile kosztuje strona promocyjna?", "1190 zł. To cena końcowa – nie doliczam VAT. W cenie są 2 rundy poprawek. Cena nie obejmuje domeny i hostingu; publikację strony możesz zlecić mnie za 149 zł."),
      ("Czy umieszczasz stronę w internecie?", "Mogę. Po zakończeniu pracy dostajesz gotowe pliki strony i możesz opublikować ją sam u wybranego dostawcy albo zlecić to mnie za 149 zł – pomogę założyć domenę i hosting i uruchomię stronę. Opłaty za domenę i hosting płacisz bezpośrednio dostawcy."),
      ("Nie mam tekstów ani zdjęć – czy to problem?", "Nie. Zaznacz to w formularzu – pomogę przygotować treści i dobrać odpowiednie zdjęcia."),
      ("Czy mogę zgłaszać poprawki?", "Tak. Pokazuję podgląd strony w trakcie pracy, a w cenie strony promocyjnej są 2 rundy poprawek.")])
 
 PAGES['strona-wizytowka.html'] = service_page(
-    '/strona-wizytowka', 'Strona wizytówka', 1490,
-    'Strona wizytówka dla firmy za 1490 zł – Mateusz Ryś',
-    'Strona wizytówka dla firmy za 1490 zł, cena końcowa bez VAT: do 5 podstron z indywidualnym projektem, wersja na telefon, optymalizacja pod Google i założenie Wizytówki Google.',
+    '/strona-wizytowka', 'Strona wizytówka', 1990,
+    'Strona wizytówka dla firmy za 1990 zł – Mateusz Ryś',
+    'Strona wizytówka dla firmy za 1990 zł, cena końcowa bez VAT: do 5 podstron z indywidualnym projektem, wersja na telefon, optymalizacja pod Google i założenie Wizytówki Google.',
     'Profesjonalna strona Twojej firmy: kim jesteś, co oferujesz i jak się z Tobą skontaktować. Najczęściej wybierana usługa – idealna dla firm, które chcą dobrze wyglądać w internecie.',
     f'''<h2>Dla kogo jest strona wizytówka?</h2>
 <p>Strona wizytówka to podstawowa strona internetowa firmy. Sprawdzi się, jeśli:</p>
@@ -234,18 +234,18 @@ PAGES['strona-wizytowka.html'] = service_page(
 <h2>Ile to trwa?</h2>
 <p>Zazwyczaj od kilku dni do dwóch tygodni – zależy od ilości treści i tego, jak szybko dostanę od Ciebie materiały. Jeśli nie masz tekstów ani zdjęć, pomogę je przygotować.</p>
 <h2>Potrzebujesz więcej podstron?</h2>
-<p>Wizytówka mieści do 5 podstron. Jeśli potrzebujesz więcej, możesz dokupić dodatkową podstronę za 199 zł albo wybrać <strong>stronę firmową</strong> – do 8 podstron, od 2490 zł. Na życzenie przygotuję też teksty na stronę (od 299 zł) i wersję angielską (+30%).</p>
+<p>Wizytówka mieści do 5 podstron. Jeśli potrzebujesz więcej, możesz dokupić dodatkową podstronę za 199 zł albo wybrać <strong>stronę firmową</strong> – do 8 podstron, od 4490 zł. Na życzenie przygotuję też teksty na stronę (od 299 zł) i wersję angielską (+30%).</p>
 <div class="note">Zanim wypełnisz formularz, zajrzyj do listy <a href="/blog/co-przygotowac-przed-zamowieniem-strony">co przygotować przed zamówieniem strony</a> – dzięki niej szybciej dostaniesz wycenę i gotową stronę.</div>''',
-    [("Ile kosztuje strona wizytówka?", "1490 zł – to cena końcowa, nie doliczam VAT. W cenie jest do 5 podstron i założenie Wizytówki Google. Cena nie obejmuje hostingu ani domeny; publikację możesz zlecić mnie za 149 zł."),
+    [("Ile kosztuje strona wizytówka?", "1990 zł – to cena końcowa, nie doliczam VAT. W cenie jest do 5 podstron i założenie Wizytówki Google. Cena nie obejmuje hostingu ani domeny; publikację możesz zlecić mnie za 149 zł."),
      ("Ile trwa wykonanie strony wizytówki?", "Zazwyczaj od kilku dni do dwóch tygodni – zależy od ilości treści i tego, jak szybko dostanę od Ciebie materiały."),
      ("Czy strona będzie widoczna w Google?", "Strona dostaje podstawową optymalizację pod Google: odpowiednie tytuły, opisy, nagłówki i strukturę, a w cenie zakładam też Wizytówkę Google, dzięki której firma pojawia się na mapach. Pozycja w wynikach zależy jednak także od konkurencji, treści i czasu."),
      ("Czy umieszczasz stronę w internecie?", "Mogę. Po zakończeniu pracy dostajesz gotowe pliki strony i możesz opublikować ją sam u wybranego dostawcy albo zlecić to mnie za 149 zł – pomogę założyć domenę i hosting i uruchomię stronę. Opłaty za domenę i hosting płacisz bezpośrednio dostawcy."),
      ("Czy strona będzie działać na telefonie?", "Tak, każda strona jest dopasowana do różnych ekranów – wygląda dobrze na telefonie, tablecie i komputerze.")])
 
 PAGES['odswiezenie-strony.html'] = service_page(
-    '/odswiezenie-strony', 'Odświeżenie strony', 990,
-    'Odświeżenie starej strony internetowej od 990 zł – Mateusz Ryś',
-    'Odświeżenie strony internetowej od 990 zł, cena końcowa bez VAT: nowy, nowoczesny wygląd, dostosowanie do telefonów, uporządkowanie treści, szybsze ładowanie i lepsza widoczność w Google.',
+    '/odswiezenie-strony', 'Odświeżenie strony', 1490,
+    'Odświeżenie starej strony internetowej od 1490 zł – Mateusz Ryś',
+    'Odświeżenie strony internetowej od 1490 zł, cena końcowa bez VAT: nowy, nowoczesny wygląd, dostosowanie do telefonów, uporządkowanie treści, szybsze ładowanie i lepsza widoczność w Google.',
     'Masz starą, przestarzałą stronę? Nadam jej nowoczesny wygląd, dopasuję ją do telefonów i uporządkuję treści – tak, żeby znów przyciągała klientów.',
     '''<h2>Kiedy warto odświeżyć stronę?</h2>
 <p>Strona internetowa starzeje się szybciej, niż się wydaje. Warto ją odświeżyć, jeśli:</p>
@@ -267,7 +267,7 @@ PAGES['odswiezenie-strony.html'] = service_page(
 </ul>
 <h2>Odświeżenie czy nowa strona?</h2>
 <p>Przy odświeżeniu korzystamy z tego, co już masz – treści, zdjęć, struktury – i nadajemy temu nowy wygląd. Jeśli stara strona ma niewiele treści albo chcesz zupełnie zmienić sposób, w jaki przedstawiasz firmę, czasem lepiej wybrać nową <a href="/strona-wizytowka">stronę wizytówkę</a>. W formularzu podaj adres obecnej strony – podpowiem, co będzie korzystniejsze.</p>''',
-    [("Ile kosztuje odświeżenie strony?", "Od 990 zł (cena końcowa, bez VAT). Ostateczna cena zależy od tego, ile treści trzeba przenieść i uporządkować oraz ile podstron ma mieć nowa strona. Dokładną wycenę podaję przed rozpoczęciem pracy."),
+    [("Ile kosztuje odświeżenie strony?", "Od 1490 zł (cena końcowa, bez VAT). Ostateczna cena zależy od tego, ile treści trzeba przenieść i uporządkować oraz ile podstron ma mieć nowa strona. Dokładną wycenę podaję przed rozpoczęciem pracy."),
      ("Czy moje treści i zdjęcia zostaną?", "Tak – przenoszę i porządkuję treści z obecnej strony. Jeśli coś jest nieaktualne, możemy to przy okazji poprawić."),
      ("Czy umieszczasz nową wersję w internecie?", "Mogę. Dostajesz gotowe pliki strony – publikujesz ją sam albo zlecasz to mnie za 149 zł. Opłaty za domenę i hosting płacisz bezpośrednio dostawcy."),
      ("Czy strona będzie działać na telefonie?", "Tak, odświeżona strona jest dopasowana do telefonów, tabletów i komputerów.")],
@@ -284,8 +284,8 @@ rel = lambda s: [a for a in ART if a[0] != s]
 PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
     ART[0][0], 'Ile kosztuje strona internetowa dla firmy w 2026? Ceny i co na nie wpływa',
     ART[0][1],
-    'Ile kosztuje strona internetowa dla firmy w 2026 roku: od czego zależy cena, co jest w cenie, o jakich kosztach stałych pamiętać i jakie są moje ceny – od 799 zł, bez VAT.',
-    'Krótko: u mnie strona promocyjna kosztuje 799 zł, strona wizytówka 1490 zł, strona firmowa od 2490 zł, a odświeżenie starej strony od 990 zł – to ceny końcowe, bez VAT. Poniżej wyjaśniam, od czego zależy cena i o jakich kosztach warto pamiętać.',
+    'Ile kosztuje strona internetowa dla firmy w 2026 roku: od czego zależy cena, co jest w cenie, o jakich kosztach stałych pamiętać i jakie są moje ceny – od 1190 zł, bez VAT.',
+    'Krótko: u mnie strona promocyjna kosztuje 1190 zł, strona wizytówka 1990 zł, strona firmowa od 4490 zł, a odświeżenie starej strony od 1490 zł – to ceny końcowe, bez VAT. Poniżej wyjaśniam, od czego zależy cena i o jakich kosztach warto pamiętać.',
     '''<h2>Od czego zależy cena strony internetowej?</h2>
 <p>Pytanie „ile kosztuje strona” przypomina pytanie „ile kosztuje samochód” – zależy, czego potrzebujesz. Na cenę najbardziej wpływają:</p>
 <ul>
@@ -298,10 +298,10 @@ PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
 <h2>Moje ceny</h2>
 <div class="table-scroll"><table>
 <tr><th>Usługa</th><th>Cena</th><th>Dla kogo</th></tr>
-<tr><td><a href="/strona-promocyjna">Strona promocyjna</a></td><td>799 zł</td><td>Jedna strona pod konkretną usługę, promocję lub wydarzenie</td></tr>
-<tr><td><a href="/strona-wizytowka">Strona wizytówka</a></td><td>1490 zł</td><td>Firmy, które chcą profesjonalnie zaistnieć w internecie – do 5 podstron</td></tr>
-<tr><td>Strona firmowa</td><td>od 2490 zł</td><td>Większe firmy – do 8 podstron</td></tr>
-<tr><td><a href="/odswiezenie-strony">Odświeżenie strony</a></td><td>od 990 zł</td><td>Właściciele starych, przestarzałych stron</td></tr>
+<tr><td><a href="/strona-promocyjna">Strona promocyjna</a></td><td>1190 zł</td><td>Jedna strona pod konkretną usługę, promocję lub wydarzenie</td></tr>
+<tr><td><a href="/strona-wizytowka">Strona wizytówka</a></td><td>1990 zł</td><td>Firmy, które chcą profesjonalnie zaistnieć w internecie – do 5 podstron</td></tr>
+<tr><td>Strona firmowa</td><td>od 4490 zł</td><td>Większe firmy – do 8 podstron</td></tr>
+<tr><td><a href="/odswiezenie-strony">Odświeżenie strony</a></td><td>od 1490 zł</td><td>Właściciele starych, przestarzałych stron</td></tr>
 </table></div>
 <p><strong>Wszystkie ceny są cenami końcowymi – nie doliczam VAT.</strong> Dokładną wycenę podaję po zapoznaniu się z formularzem, <strong>zanim zaczniemy pracę</strong>, więc nie ma niespodzianek.</p>
 <h3>Dodatki</h3>
@@ -322,7 +322,7 @@ PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
 </ul>
 <h2>Kreator, szablon czy strona na zamówienie?</h2>
 <p>Kreatory stron (np. Wix) i gotowe szablony są tańsze na start, ale zwykle wymagają comiesięcznej opłaty, a strona wygląda podobnie do tysięcy innych. Strona robiona od zera kosztuje jednorazowo więcej, ale jest dopasowana do Twojej firmy, lekka i szybka. Jeśli strona ma przyciągać klientów, a nie tylko „być”, indywidualny projekt zwykle szybciej się zwraca.</p>''',
-    [("Ile kosztuje najtańsza strona internetowa dla firmy?", "U mnie najtańsza jest strona promocyjna – 799 zł (cena końcowa, bez VAT). To jedna przewijana strona pod konkretną usługę lub promocję."),
+    [("Ile kosztuje najtańsza strona internetowa dla firmy?", "U mnie najtańsza jest strona promocyjna – 1190 zł (cena końcowa, bez VAT). To jedna przewijana strona pod konkretną usługę lub promocję."),
      ("Czy do ceny doliczasz VAT?", "Nie. Wszystkie ceny są cenami końcowymi."),
      ("Czy cena obejmuje domenę i hosting?", "Nie. Domenę i hosting opłacasz bezpośrednio u wybranego dostawcy – dzięki temu strona i adres należą do Ciebie. Publikację strony możesz zlecić mnie za 149 zł."),
      ("Kiedy poznam dokładną cenę?", "Po wypełnieniu formularza i krótkiej rozmowie – zawsze przed rozpoczęciem pracy.")],
@@ -340,7 +340,7 @@ PAGES['blog/strona-wizytowka-czy-promocyjna.html'] = article_page(
 <tr><td>Zawartość</td><td>O firmie, oferta, galeria, kontakt</td><td>Jedna usługa, promocja lub wydarzenie</td></tr>
 <tr><td>Jak klient na nią trafia</td><td>Google, wizytówka w Mapach, polecenia</td><td>Reklama, post, kampania, ulotka z kodem QR</td></tr>
 <tr><td>Jak długo jest aktualna</td><td>Długo – to stały adres firmy</td><td>Często na czas kampanii lub sezonu</td></tr>
-<tr><td>Cena u mnie</td><td>1490 zł (do 5 podstron)</td><td>799 zł</td></tr>
+<tr><td>Cena u mnie</td><td>1990 zł (do 5 podstron)</td><td>1190 zł</td></tr>
 </table></div>
 <h2>Wybierz stronę wizytówkę, jeśli…</h2>
 <ul>
@@ -360,7 +360,7 @@ PAGES['blog/strona-wizytowka-czy-promocyjna.html'] = article_page(
 <p>Wiele firm zaczyna od strony wizytówki, a potem do konkretnych kampanii dokłada strony promocyjne. Wizytówka buduje obecność firmy w internecie, a strony promocyjne zamieniają ruch z reklam w zapytania. Jeśli nie masz jeszcze żadnej strony – zacznij od wizytówki.</p>
 <p>Nie wiesz, co wybrać? Opisz swój pomysł w <a href="/oferta#zamow">formularzu</a> – podpowiem, co będzie lepsze dla Twojej firmy.</p>''',
     [("Czy strona promocyjna to to samo co landing page?", "Tak. Landing page (strona docelowa) to angielska nazwa strony promocyjnej – jednej strony skupionej na jednym celu, na którą zwykle prowadzi reklama."),
-     ("Co jest tańsze – wizytówka czy strona promocyjna?", "Strona promocyjna: u mnie kosztuje 799 zł, a strona wizytówka 1490 zł. To ceny końcowe, bez VAT.")],
+     ("Co jest tańsze – wizytówka czy strona promocyjna?", "Strona promocyjna: u mnie kosztuje 1190 zł, a strona wizytówka 1990 zł. To ceny końcowe, bez VAT.")],
     rel(ART[1][0]))
 
 PAGES['blog/co-przygotowac-przed-zamowieniem-strony.html'] = article_page(

@@ -37,7 +37,7 @@ export default function Drive({ onExplore }) {
 
       const counter = { v: 0 }
       const ps = root.current.querySelector('.d-ps')
-      tl.to(counter, { v: 799, duration: 0.08, ease: 'power1.out', onUpdate: () => (ps.textContent = Math.round(counter.v)) }, 0.37)
+      tl.to(counter, { v: 1190, duration: 0.08, ease: 'power1.out', onUpdate: () => (ps.textContent = Math.round(counter.v)) }, 0.37)
 
       tl.to('.d-hud', { autoAlpha: 0, duration: 0.03 }, 0.8)
       tl.to('.d-finale', { autoAlpha: 1, duration: 0.05 }, 0.84)

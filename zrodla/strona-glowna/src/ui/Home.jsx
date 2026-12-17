@@ -1,8 +1,8 @@
 const PACKAGES = [
-  { name: 'Strona promocyjna', price: '799 zł', desc: 'Jedna efektowna, przewijana strona pod konkretną usługę, promocję lub wydarzenie.' },
-  { name: 'Strona wizytówka', price: '1490 zł', desc: 'Do 5 podstron, własny projekt graficzny i Wizytówka Google. Najczęściej wybierana.', hot: true },
-  { name: 'Strona firmowa', price: 'od 2490 zł', desc: 'Rozbudowana strona do 8 podstron dla firmy, która chce pokazać więcej.' },
-  { name: 'Odświeżenie strony', price: 'od 990 zł', desc: 'Nowy wygląd starej strony, wersja na telefon i szybsze ładowanie.' },
+  { name: 'Strona promocyjna', price: '1190 zł', desc: 'Jedna efektowna, przewijana strona pod konkretną usługę, promocję lub wydarzenie.' },
+  { name: 'Strona wizytówka', price: '1990 zł', desc: 'Do 5 podstron, własny projekt graficzny i Wizytówka Google. Najczęściej wybierana.', hot: true },
+  { name: 'Strona firmowa', price: 'od 4490 zł', desc: 'Rozbudowana strona do 8 podstron dla firmy, która chce pokazać więcej.' },
+  { name: 'Odświeżenie strony', price: 'od 1490 zł', desc: 'Nowy wygląd starej strony, wersja na telefon i szybsze ładowanie.' },
 ]
 
 const Arrow = () => (
