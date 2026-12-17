@@ -86,4 +86,35 @@ Allow: /
 Disallow: /crm
 Disallow: /api/
 
+# Inne asystenty AI (Alexa, DuckDuckGo AI, Meta AI, Mistral Le Chat, Google, You.com)
+User-agent: Amazonbot
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Disallow: /crm
+Disallow: /api/
+
 Sitemap: https://mateuszrys.pl/sitemap.xml
