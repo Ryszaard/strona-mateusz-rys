@@ -67,11 +67,7 @@ export default function Home() {
               <a className="hover:text-[#0e0f14]" href="/polityka-prywatnosci">Polityka prywatności</a>
             </p>
           </div>
-          <p>
-            Zdjęcie samochodu: Damian B Oh,{' '}
-            <a className="underline hover:text-[#0e0f14]" href="https://commons.wikimedia.org/wiki/Category:BMW_M4_(G82)">Wikimedia Commons</a>, licencja{' '}
-            <a className="underline hover:text-[#0e0f14]" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zdjęcie przycięte, wycięte z tła, z korektą kolorów i podmienioną tablicą. Strona jest pokazem moich możliwości i nie jest powiązana z BMW AG. BMW i M4 są znakami towarowymi BMW AG.
-          </p>
+          <p>Projektuję i buduję strony internetowe dla firm. Ceny końcowe, bez VAT.</p>
         </div>
       </footer>
     </main>

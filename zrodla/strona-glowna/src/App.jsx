@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Drive from './ui/Drive'
+import Intro from './ui/Intro'
 import Home from './ui/Home'
 import { getLang, setLang, onLangChange, initI18n } from './i18n'
 
@@ -12,6 +12,7 @@ const LINKS = [
   ['/oferta#realizacje', 'Realizacje'],
   ['/oferta#cennik', 'Cennik'],
   ['/oferta#o-mnie', 'O mnie'],
+  ['/oferta#opinie', 'Opinie'],
   ['/oferta#kontakt', 'Kontakt'],
 ]
 
@@ -38,7 +39,7 @@ function Nav({ solid }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid || open ? 'bg-white/90 text-[#0e0f14] shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl' : 'bg-gradient-to-b from-black/60 to-transparent text-white'
+        true ? 'bg-white/90 text-[#0e0f14] shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-xl' : 'bg-gradient-to-b from-black/60 to-transparent text-white'
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
@@ -123,7 +124,7 @@ export default function App() {
   return (
     <>
       <Nav solid={solid} />
-      <Drive onExplore={() => go('explore')} />
+      <Intro onExplore={() => go('explore')} />
       <Home />
     </>
   )
