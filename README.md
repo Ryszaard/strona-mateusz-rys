@@ -114,7 +114,7 @@ albo do panelu hostingu. W kodzie wyłącznie nazwa zmiennej.
 5. Kontakt: Marcin Dutkiewicz (mentor).
 
 ## Struktura (od 20.11.2026)
-- `/` – strona główna ze sceną 3D (BMW, tablica MATEUSZRYS.PL). Źródła: `zrodla/strona-glowna` (instrukcja w `JAK-ZBUDOWAC.md`).
+- `/` – strona główna: o mnie (zdjęcie, animacja budowania strony) i skrót oferty. Źródła: `zrodla/strona-glowna` (instrukcja w `JAK-ZBUDOWAC.md`).
 - `/oferta` (`oferta.html`) – dawna strona główna: oferta, cennik, o mnie, formularz zamówienia. Wersja EN `/en/` generowana z `oferta.html` (`narzedzia/generuj_en.py`).
 
 ## CRM (zamówienia)

@@ -1,6 +1,6 @@
-# Strona główna (scena z BMW) – źródła
+# Strona główna (o mnie) – źródła
 
-Strona główna mateuszrys.pl jest zbudowana z tych plików (React + Three.js + GSAP, Vite).
+Strona główna mateuszrys.pl jest zbudowana z tych plików (React + GSAP + Tailwind, Vite).
 
 ```bash
 cd zrodla/strona-glowna
@@ -12,7 +12,5 @@ rm -f ../../assets/inter-*.woff2
 python3 ../../narzedzia/aktualizuj_naglowki.py
 ```
 
-- Teksty: `src/ui/Drive.jsx` (scena), `src/ui/Home.jsx` (oferta pod sceną), tłumaczenia EN: `src/i18n.js`.
-- Tryb lekki (słabsze komputery i telefony): `lite` w `src/ui/Drive.jsx` i `src/ui/NightRoad.js`.
-  Wymuszenie trybu lekkiego do testów: dopisz `?lite` do adresu.
+- Teksty: `src/ui/Intro.jsx` (początek: o mnie, zdjęcie, animacja budowania strony), `src/ui/Home.jsx` (oferta niżej), tłumaczenia EN: `src/i18n.js`. Style początku: koniec `src/index.css`.
 - Dawna strona główna (oferta, cennik, formularz) jest teraz w `oferta.html` (adres /oferta).
