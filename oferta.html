@@ -764,7 +764,7 @@ footer{background:#f7f7fa}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="tag">Formularz zamówienia</span>
-      <h2>Opisz stronę, <span class="grad-text">o jakiej marzysz</span></h2>
+      <h2>Opisz stronę lub sklep, <span class="grad-text">o jakim marzysz</span></h2>
       <p>Wypełnienie zajmie ok. 5 minut. Im więcej szczegółów podasz, tym lepiej dopasuję stronę do Twoich oczekiwań.</p>
     </div>
 
@@ -835,7 +835,7 @@ footer{background:#f7f7fa}
 
         <!-- KROK 3 -->
         <div class="fstep" data-step="2">
-          <h3>Jaką stronę chcesz mieć?</h3>
+          <h3>Jaką stronę albo sklep chcesz mieć?</h3>
           <p class="sub">Opisz swoją wizję własnymi słowami – nie musisz znać się na technice.</p>
           <div class="field" role="group" aria-labelledby="lbl-11"><label id="lbl-11">Rodzaj strony</label>
             <div class="chips" id="pkgChips">
@@ -849,6 +849,31 @@ footer{background:#f7f7fa}
             </div>
           </div>
           <div class="field" id="oldSiteField" style="display:none"><label for="oldSite">Adres obecnej strony <span class="req">*</span></label><input type="url" name="Obecna strona" id="oldSite" placeholder="https://twoja-obecna-strona.pl"><div class="err-msg">Podaj adres strony do odświeżenia</div><div class="hint">Napisz też w opisie poniżej, co Ci się w niej nie podoba.</div></div>
+          <div id="shopFields" style="display:none">
+            <div class="row">
+              <div class="field"><label for="shopWhat">Co chcesz sprzedawać? <span class="req">*</span></label><input type="text" id="shopWhat" name="Sklep – produkty" placeholder="np. świece, ubrania, kosmetyki, części"><div class="err-msg">Napisz, co chcesz sprzedawać</div></div>
+              <div class="field"><label for="shopCount">Ile produktów na start?</label>
+                <select id="shopCount" name="Sklep – liczba produktów"><option>Do 20</option><option>20–100</option><option>100–500</option><option>Ponad 500</option><option>Jeszcze nie wiem</option></select></div>
+            </div>
+            <div class="field" role="group" aria-labelledby="lbl-pay"><label id="lbl-pay">Jakie płatności chcesz przyjmować?</label>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="Sklep – płatności" value="BLIK" checked><span>BLIK</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – płatności" value="Karta" checked><span>Karta</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – płatności" value="Szybki przelew"><span>Szybki przelew</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – płatności" value="Za pobraniem"><span>Za pobraniem</span></label>
+              </div>
+            </div>
+            <div class="field" role="group" aria-labelledby="lbl-ship"><label id="lbl-ship">Jak chcesz wysyłać zamówienia?</label>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="Sklep – dostawa" value="Paczkomaty" checked><span>Paczkomaty</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – dostawa" value="Kurier"><span>Kurier</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – dostawa" value="Odbiór osobisty"><span>Odbiór osobisty</span></label>
+                <label class="chip"><input type="checkbox" name="Sklep – dostawa" value="Wysyłka za granicę"><span>Wysyłka za granicę</span></label>
+              </div>
+            </div>
+            <div class="field"><label for="shopNow">Czy sprzedajesz już gdzieś teraz?</label>
+              <select id="shopNow" name="Sklep – obecna sprzedaż"><option>Nie, dopiero zaczynam</option><option>Tak, na Allegro / OLX</option><option>Tak, na Instagramie / Facebooku</option><option>Mam stary sklep do przeniesienia</option><option>Tak, stacjonarnie</option></select></div>
+          </div>
           <div class="field"><label for="f-13">Opis strony <span class="req">*</span></label><textarea id="f-13" name="Opis strony" required style="min-height:160px" placeholder="Jak ma wyglądać Twoja strona? Jaki ma mieć klimat (np. elegancki, nowoczesny, minimalistyczny, kolorowy)? Co jest dla Ciebie najważniejsze? Do czego ma służyć (pozyskiwanie klientów, prezentacja oferty, rezerwacje)?"></textarea><div class="err-msg">Opisz, jaką stronę chcesz mieć</div></div>
           <div class="field" role="group" aria-labelledby="lbl-14"><label id="lbl-14">Jakie sekcje mają się znaleźć na stronie?</label>
             <div class="chips">
@@ -1181,6 +1206,8 @@ footer{background:#f7f7fa}
     const on = v === 'Odświeżenie strony';
     oldField.style.display = on ? '' : 'none';
     oldSite.required = on; if(!on) oldSite.classList.remove('invalid');
+    const shop = v === 'Sklep internetowy', sf = document.getElementById('shopFields'), sw = document.getElementById('shopWhat');
+    sf.style.display = shop ? '' : 'none'; sw.required = shop; if(!shop) sw.classList.remove('invalid');
   }
   document.querySelectorAll('#pkgChips input').forEach(r => r.addEventListener('change', syncPkg));
   document.querySelectorAll('[data-pkg]').forEach(b => b.addEventListener('click', ()=>{
@@ -1396,6 +1423,30 @@ footer{background:#f7f7fa}
 <script>
 (function(){
   const EN = {
+    "Opisz stronę lub sklep,": "Describe the website or shop",
+    "o jakim marzysz": "of your dreams",
+    "Jaką stronę albo sklep chcesz mieć?": "What website or shop do you want?",
+    "Co chcesz sprzedawać?": "What do you want to sell?",
+    "np. świece, ubrania, kosmetyki, części": "e.g. candles, clothes, cosmetics, parts",
+    "Napisz, co chcesz sprzedawać": "Tell me what you want to sell",
+    "Ile produktów na start?": "How many products to start with?",
+    "Do 20": "Up to 20",
+    "Ponad 500": "Over 500",
+    "Jakie płatności chcesz przyjmować?": "Which payments do you want to accept?",
+    "Karta": "Card",
+    "Szybki przelew": "Instant bank transfer",
+    "Za pobraniem": "Cash on delivery",
+    "Jak chcesz wysyłać zamówienia?": "How do you want to ship orders?",
+    "Paczkomaty": "Parcel lockers",
+    "Kurier": "Courier",
+    "Odbiór osobisty": "Personal pickup",
+    "Wysyłka za granicę": "International shipping",
+    "Czy sprzedajesz już gdzieś teraz?": "Do you already sell somewhere?",
+    "Nie, dopiero zaczynam": "No, I'm just starting",
+    "Tak, na Allegro / OLX": "Yes, on Allegro / OLX",
+    "Tak, na Instagramie / Facebooku": "Yes, on Instagram / Facebook",
+    "Mam stary sklep do przeniesienia": "I have an old shop to move",
+    "Tak, stacjonarnie": "Yes, in a physical store",
     "Zapłać BLIK": "Pay with BLIK",
     "Świeca": "Candle",
     "Bluza": "Hoodie",
