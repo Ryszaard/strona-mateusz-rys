@@ -35,11 +35,11 @@
 
 ## Realizacje
 
-- [Strona główna mateuszrys.pl](https://mateuszrys.pl/): pokaz możliwości – nocna scena 3D w deszczu, samochód z tablicą MATEUSZRYS.PL nadjeżdża podczas przewijania, animacje sterowane przewijaniem, tryb lekki dla słabszych komputerów.
+- [Strona główna mateuszrys.pl](https://mateuszrys.pl/): pokaz możliwości – animacja, w której strona i sklep budują się na żywo (kod, układ, wygląd, wersja na telefon), projekt i kod od zera, szybkie ładowanie i lekkość nawet na słabszych telefonach.
 
 ## Kontakt
 
-- Strona główna (pokaz możliwości – nocna scena 3D z samochodem): https://mateuszrys.pl/
+- Strona główna (o mnie i pokaz możliwości): https://mateuszrys.pl/
 - Oferta, cennik i formularz: https://mateuszrys.pl/oferta
 - Formularz zamówienia: https://mateuszrys.pl/oferta#zamow
 - E-mail: mateuszrys1805@gmail.com
