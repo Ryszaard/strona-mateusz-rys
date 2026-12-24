@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polityka prywatności – Mateusz Ryś – Strony internetowe</title>
+<title>Polityka prywatności – Mateusz Ryś – Strony i sklepy internetowe</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -49,7 +49,7 @@ footer{background:#f7f7fa}
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="back" href="index.html"><span class="pol-pl">← Wróć na stronę główną</span><span class="pol-en">← Back to the homepage</span></a>
+  <a class="back" href="/"><span class="pol-pl">← Wróć na stronę główną</span><span class="pol-en">← Back to the homepage</span></a>
   <div class="lang-switch"><button type="button" data-lang="pl">PL</button><button type="button" data-lang="en">EN</button></div>
 </div></header>
 <main class="wrap">
@@ -216,7 +216,7 @@ footer{background:#f7f7fa}
   try{ lang = localStorage.getItem('lang') || ((navigator.language||'pl').toLowerCase().startsWith('pl') ? 'pl' : 'en'); }catch(e){}
   function apply(){
     document.documentElement.lang = lang;
-    document.title = lang==='en' ? 'Privacy policy – Mateusz Ryś – Websites' : 'Polityka prywatności – Mateusz Ryś – Strony internetowe';
+    document.title = lang==='en' ? 'Privacy policy – Mateusz Ryś – Websites and online shops' : 'Polityka prywatności – Mateusz Ryś – Strony i sklepy internetowe';
     document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
   }
   document.querySelectorAll('.lang-switch button').forEach(b=>b.addEventListener('click',()=>{ lang=b.dataset.lang; try{localStorage.setItem('lang',lang)}catch(e){} apply(); }));

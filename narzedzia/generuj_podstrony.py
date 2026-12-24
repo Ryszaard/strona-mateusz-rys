@@ -5,7 +5,8 @@ Treść każdej podstrony jest w słowniku PAGES poniżej. Po zmianie treści ur
 
     python narzedzia/generuj_podstrony.py
 
-Skrypt nadpisze pliki: strona-promocyjna.html, strona-wizytowka.html, odswiezenie-strony.html,
+Skrypt nadpisze pliki: strona-promocyjna.html, strona-wizytowka.html, strona-firmowa.html,
+odswiezenie-strony.html, sklep-internetowy.html,
 blog/index.html i blog/*.html. Podstrony nie mają skryptów, więc nie trzeba aktualizować _headers.
 """
 import html, json, pathlib
@@ -20,7 +21,9 @@ PUBLISHED = "2026-11-20"
 SERVICES = [
     ("/strona-promocyjna", "Strona promocyjna", "1190 zł – jedna strona pod jedną usługę lub promocję"),
     ("/strona-wizytowka", "Strona wizytówka", "1990 zł – profesjonalna strona firmy, do 5 podstron"),
+    ("/strona-firmowa", "Strona firmowa", "od 4490 zł – rozbudowana strona firmy, do 8 podstron"),
     ("/odswiezenie-strony", "Odświeżenie strony", "od 1490 zł – nowy wygląd starej strony"),
+    ("/sklep-internetowy", "Sklep internetowy", "od 4990 zł – sklep z płatnościami online i dostawą"),
 ]
 
 
@@ -67,14 +70,14 @@ def page(path, title, desc, body, ld, crumbs, current=None, og_type="website"):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0d17">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:site_name" content="Mateusz Ryś – Strony internetowe">
+<meta property="og:site_name" content="Mateusz Ryś – Strony i sklepy internetowe">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:image" content="{SITE}/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,27 +86,27 @@ def page(path, title, desc, body, ld, crumbs, current=None, og_type="website"):
 {lds}</head>
 <body>
 <header class="top"><div class="wrap wide top-in">
-  <a href="/" class="logo"><span class="logo-mark">MR</span><span>Mateusz Ryś <small>Strony internetowe</small></span></a>
+  <a href="/" class="logo"><span class="logo-mark">MR</span><span>Mateusz Ryś <small>Strony i sklepy internetowe</small></span></a>
   <nav class="top-links" aria-label="Menu">
     <a href="/oferta#oferta">Oferta</a>
     <a href="/oferta#cennik"{cur('cennik')}>Cennik</a>
     <a href="/oferta#realizacje">Realizacje</a>
     <a href="/blog/"{cur('blog')}>Poradnik</a>
-    <a href="/oferta#zamow" class="btn btn-primary">Zamów stronę</a>
+    <a href="/oferta#zamow" class="btn btn-primary">Zamów</a>
   </nav>
 </div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Okruszki">{crumb_html}</nav>
 {body}
 <section class="cta">
-  <h2>Porozmawiajmy o Twojej stronie</h2>
+  <h2>Porozmawiajmy o Twoim projekcie</h2>
   <p>Opisz swój pomysł w formularzu – odezwę się z wyceną, zanim zaczniemy pracę.</p>
-  <div class="btns"><a href="/oferta#zamow" class="btn btn-primary">Opisz swoją stronę →</a><a href="tel:+48797414907" class="btn btn-ghost">Zadzwoń: 797 414 907</a></div>
+  <div class="btns"><a href="/oferta#zamow" class="btn btn-primary">Opisz swój pomysł →</a><a href="tel:+48797414907" class="btn btn-ghost">Zadzwoń: 797 414 907</a></div>
 </section>
 </main>
 <footer><div class="wrap wide foot">
   <nav aria-label="Usługi">{services} · <a href="/blog/">Poradnik</a> · <a href="/oferta#realizacje">Realizacje</a></nav>
-  <div>© 2026 Mateusz Ryś – Strony internetowe · <a href="tel:+48797414907">797 414 907</a> · <a href="mailto:mateuszrys1805@gmail.com">mateuszrys1805@gmail.com</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a></div>
+  <div>© 2026 Mateusz Ryś – Strony i sklepy internetowe · <a href="tel:+48797414907">797 414 907</a> · <a href="mailto:mateuszrys1805@gmail.com">mateuszrys1805@gmail.com</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a></div>
 </div></footer>
 <script src="/czat.js" defer></script>
 </body>
@@ -111,8 +114,13 @@ def page(path, title, desc, body, ld, crumbs, current=None, og_type="website"):
 '''
 
 
-def service_page(path, name, price, title, desc, lead, body, faq, from_price=False):
-    offer = {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": "Tworzenie stron internetowych",
+NOTE_SITE = 'Cena końcowa – nie doliczam VAT. Nie obejmuje hostingu ani domeny: stronę publikujesz sam albo zlecasz to mnie (+149 zł).'
+STEP_SITE = '<li><strong>Odbiór strony</strong> – dostajesz gotowe pliki. Stronę publikujesz sam u wybranego dostawcy albo zlecasz to mnie za 149 zł.</li>'
+
+
+def service_page(path, name, price, title, desc, lead, body, faq, from_price=False, note=NOTE_SITE, last_step=STEP_SITE,
+                 service_type="Tworzenie stron internetowych", cta=None):
+    offer = {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": service_type,
              "description": desc, "url": SITE + path, "provider": PROVIDER, "areaServed": "PL",
              "offers": ({"@type": "Offer", "priceCurrency": "PLN",
                          "priceSpecification": {"@type": "PriceSpecification", "minPrice": price, "priceCurrency": "PLN"}}
@@ -124,8 +132,8 @@ def service_page(path, name, price, title, desc, lead, body, faq, from_price=Fal
   <h1>{name}</h1>
   <p class="lead">{lead}</p>
   <div class="price-box">
-    <div><div class="amount">{'<small>od</small> ' if from_price else ''}{price} <small>zł</small></div><p>Cena końcowa – nie doliczam VAT. Nie obejmuje hostingu ani domeny: stronę publikujesz sam albo zlecasz to mnie (+149 zł).</p></div>
-    <a href="/oferta#zamow" class="btn btn-primary">Zamów – {name.lower()}</a>
+    <div><div class="amount">{'<small>od</small> ' if from_price else ''}{price} <small>zł</small></div><p>{note}</p></div>
+    <a href="/oferta#zamow" class="btn btn-primary">{cta or 'Zamów – ' + name.lower()}</a>
   </div>
 </div>
 <div class="prose">
@@ -135,7 +143,7 @@ def service_page(path, name, price, title, desc, lead, body, faq, from_price=Fal
 <li><strong>Opisujesz pomysł</strong> – wypełniasz formularz: dane firmy, logo, inspiracje i kolory.</li>
 <li><strong>Kontakt i wycena</strong> – odzywam się, omawiamy szczegóły i ustalamy ostateczną cenę.</li>
 <li><strong>Projekt i realizacja</strong> – tworzę stronę, pokazuję Ci podgląd i wprowadzam poprawki.</li>
-<li><strong>Odbiór strony</strong> – dostajesz gotowe pliki. Stronę publikujesz sam u wybranego dostawcy albo zlecasz to mnie za 149 zł.</li>
+{last_step}
 </ol>
 {faq_html(faq)}
 <h2>Inne usługi</h2>
@@ -234,7 +242,7 @@ PAGES['strona-wizytowka.html'] = service_page(
 <h2>Ile to trwa?</h2>
 <p>Zazwyczaj od kilku dni do dwóch tygodni – zależy od ilości treści i tego, jak szybko dostanę od Ciebie materiały. Jeśli nie masz tekstów ani zdjęć, pomogę je przygotować.</p>
 <h2>Potrzebujesz więcej podstron?</h2>
-<p>Wizytówka mieści do 5 podstron. Jeśli potrzebujesz więcej, możesz dokupić dodatkową podstronę za 199 zł albo wybrać <strong>stronę firmową</strong> – do 8 podstron, od 4490 zł. Na życzenie przygotuję też teksty na stronę (od 299 zł) i wersję angielską (+30%).</p>
+<p>Wizytówka mieści do 5 podstron. Jeśli potrzebujesz więcej, możesz dokupić dodatkową podstronę za 199 zł albo wybrać <a href="/strona-firmowa">stronę firmową</a> – do 8 podstron, od 4490 zł. Na życzenie przygotuję też teksty na stronę (od 299 zł) i wersję angielską (+30%).</p>
 <div class="note">Zanim wypełnisz formularz, zajrzyj do listy <a href="/blog/co-przygotowac-przed-zamowieniem-strony">co przygotować przed zamówieniem strony</a> – dzięki niej szybciej dostaniesz wycenę i gotową stronę.</div>''',
     [("Ile kosztuje strona wizytówka?", "1990 zł – to cena końcowa, nie doliczam VAT. W cenie jest do 5 podstron i założenie Wizytówki Google. Cena nie obejmuje hostingu ani domeny; publikację możesz zlecić mnie za 149 zł."),
      ("Ile trwa wykonanie strony wizytówki?", "Zazwyczaj od kilku dni do dwóch tygodni – zależy od ilości treści i tego, jak szybko dostanę od Ciebie materiały."),
@@ -273,6 +281,91 @@ PAGES['odswiezenie-strony.html'] = service_page(
      ("Czy strona będzie działać na telefonie?", "Tak, odświeżona strona jest dopasowana do telefonów, tabletów i komputerów.")],
     from_price=True)
 
+PAGES['strona-firmowa.html'] = service_page(
+    '/strona-firmowa', 'Strona firmowa', 4490,
+    'Strona firmowa do 8 podstron od 4490 zł – Mateusz Ryś',
+    'Strona firmowa od 4490 zł, cena końcowa bez VAT: rozbudowana strona firmy do 8 podstron – osobne podstrony usług, realizacje, o firmie i kontakt. Indywidualny projekt, wersja na telefon, przygotowanie pod Google.',
+    'Rozbudowana strona dla firmy, która ma więcej do pokazania: kilka usług, realizacje, zespół i rozbudowaną ofertę. Każda usługa dostaje własną podstronę – łatwiej ją znaleźć w Google.',
+    f'''<h2>Dla kogo jest strona firmowa?</h2>
+<p>Strona firmowa to większa wersja <a href="/strona-wizytowka">strony wizytówki</a>. Wybierz ją, jeśli:</p>
+<ul>
+<li>oferujesz kilka różnych usług i każdą chcesz dokładnie opisać,</li>
+<li>masz realizacje, galerię albo zespół, które chcesz pokazać na osobnych podstronach,</li>
+<li>chcesz, żeby klienci znajdowali Cię w Google po nazwach konkretnych usług, a nie tylko po nazwie firmy,</li>
+<li>Twoja obecna strona ma dużo treści i potrzebuje lepszego uporządkowania.</li>
+</ul>
+<h2>Co dostajesz</h2>
+<ul class="checks">
+<li>Do 8 podstron z indywidualnym projektem pod Twoją markę</li>
+<li>Osobne podstrony usług – każda z własnym tytułem i opisem dla Google</li>
+<li>Podstrony: o firmie, realizacje lub galeria, kontakt z mapą</li>
+<li>Klikalny kontakt – telefon, e-mail, formularz</li>
+<li>Podstawową optymalizację pod Google – tytuły, opisy, nagłówki i struktura</li>
+<li>Założenie Wizytówki Google – Twoja firma na mapach Google</li>
+<li>Poprawki do pełnego zadowolenia</li>
+{WSPOLNE}
+<li>Gotowe pliki strony do samodzielnej publikacji</li>
+</ul>
+<h2>Wizytówka czy strona firmowa?</h2>
+<p>Jeśli wystarczy Ci jedna podstrona z ofertą, galerią i kontaktem – wybierz <a href="/strona-wizytowka">stronę wizytówkę</a> (1990 zł, do 5 podstron). Stronę firmową wybierz, gdy masz kilka usług, które chcesz opisać osobno, albo dużo treści do pokazania. Nie wiesz, co wybrać? Zaznacz w formularzu „Nie wiem – doradź mi”, a podpowiem.</p>
+<h2>Ile to trwa?</h2>
+<p>Zwykle od dwóch do czterech tygodni – zależy od liczby podstron, ilości treści i tego, jak szybko dostanę materiały. Jeśli nie masz tekstów, mogę je przygotować (od 299 zł).</p>''',
+    [("Ile kosztuje strona firmowa?", "Od 4490 zł – to cena końcowa, nie doliczam VAT. Ostateczna cena zależy od liczby podstron i ilości treści. Dokładną wycenę podaję przed rozpoczęciem pracy. Cena nie obejmuje hostingu ani domeny; publikację możesz zlecić mnie za 149 zł."),
+     ("Czym różni się strona firmowa od wizytówki?", "Strona firmowa ma do 8 podstron i jest przeznaczona dla firm z kilkoma usługami albo dużą ilością treści – każda usługa może mieć własną podstronę. Wizytówka ma do 5 podstron i wystarcza większości małych firm."),
+     ("Ile trwa wykonanie strony firmowej?", "Zwykle od dwóch do czterech tygodni, zależnie od liczby podstron i tego, jak szybko dostanę materiały."),
+     ("Czy mogę później dodać kolejne podstrony?", "Tak. Każdą dodatkową podstronę dodam za 199 zł."),
+     ("Czy strona będzie działać na telefonie?", "Tak, każda strona jest dopasowana do telefonów, tabletów i komputerów.")],
+    from_price=True)
+
+PAGES['sklep-internetowy.html'] = service_page(
+    '/sklep-internetowy', 'Sklep internetowy', 4990,
+    'Sklep internetowy dla firmy od 4990 zł – BLIK, paczkomaty – Mateusz Ryś',
+    'Sklep internetowy od 4990 zł, cena końcowa bez VAT: projekt pod Twoją markę, karty produktów, koszyk, płatności online (BLIK, karta, przelew), dostawa do paczkomatów i kurierem, wygodne zakupy na telefonie i prosty panel do dodawania produktów.',
+    'Chcesz sprzedawać online? Zrobię Ci prosty, nowoczesny sklep: klient wybiera produkt, płaci online i zamawia dostawę, a Ty sam dodajesz nowe produkty – bez programisty.',
+    f'''<h2>Dla kogo jest sklep internetowy?</h2>
+<p>Sklep internetowy sprawdzi się, jeśli:</p>
+<ul>
+<li>sprzedajesz produkty na Instagramie, Facebooku albo Allegro i chcesz mieć własne miejsce sprzedaży – bez prowizji od każdej sprzedaży dla serwisu ogłoszeniowego,</li>
+<li>masz sklep stacjonarny i chcesz sprzedawać także w internecie,</li>
+<li>dopiero zaczynasz sprzedaż i potrzebujesz sklepu, który od pierwszego dnia przyjmuje płatności i zamówienia.</li>
+</ul>
+<h2>Co dostajesz</h2>
+<ul class="checks">
+<li>Projekt sklepu pod Twoją markę – kolory, logo i styl</li>
+<li>Karty produktów, koszyk i obsługa zamówień</li>
+<li>Płatności online: BLIK, karta, szybki przelew</li>
+<li>Dostawa: paczkomaty, kurier, odbiór osobisty</li>
+<li>Wygodne zakupy na telefonie</li>
+<li>Prosty panel do dodawania produktów i obsługi zamówień</li>
+<li>Dodanie pierwszych produktów</li>
+<li>Krótkie szkolenie z obsługi sklepu</li>
+</ul>
+<h2>Na czym działa sklep?</h2>
+<p>Sklepy buduję na sprawdzonej platformie sklepowej (np. Shopify). Dzięki temu masz bezpieczne płatności, aktualizacje i panel, w którym sam dodasz produkt, zmienisz cenę albo obsłużysz zamówienie – bez znajomości programowania. Sklep należy do Ciebie: konto platformy, płatności i przewoźnika są założone na Twoją firmę.</p>
+<h2>Jakie są stałe koszty sklepu?</h2>
+<ul>
+<li><strong>Abonament platformy sklepowej</strong> – płacisz go bezpośrednio dostawcy platformy, co miesiąc.</li>
+<li><strong>Prowizje od płatności</strong> – operator płatności (np. Przelewy24) pobiera niewielki procent od każdej transakcji.</li>
+<li><strong>Domena</strong> – adres sklepu, opłacany co roku u rejestratora.</li>
+</ul>
+<p>Przed rozpoczęciem pracy podpowiem, który plan i operator płatności będzie dla Ciebie najkorzystniejszy.</p>
+<h2>Co musisz przygotować?</h2>
+<ul>
+<li>listę produktów ze zdjęciami, opisami i cenami (wystarczy arkusz w Excelu),</li>
+<li>dane firmy do faktur i regulaminu,</li>
+<li>regulamin sklepu oraz politykę zwrotów i prywatności – przygotowujesz je Ty (np. z prawnikiem albo w sprawdzonym generatorze), a ja umieszczam je w sklepie.</li>
+</ul>
+<div class="note">Najdłużej zwykle trwa weryfikacja konta płatności u operatora – dlatego warto założyć je na samym początku współpracy.</div>''',
+    [("Ile kosztuje sklep internetowy?", "Od 4990 zł – to cena końcowa, nie doliczam VAT. Ostateczna cena zależy od liczby produktów i potrzebnych funkcji. Abonament platformy sklepowej i prowizje od płatności opłacasz bezpośrednio u dostawców."),
+     ("Ile trwa zrobienie sklepu?", "Zwykle od dwóch do czterech tygodni. Najdłużej trwa zazwyczaj weryfikacja konta płatności po Twojej stronie – dlatego zakładamy je na początku."),
+     ("Czy sam będę mógł dodawać produkty?", "Tak. Sklep ma prosty panel, w którym dodasz produkt, zmienisz cenę albo obsłużysz zamówienie. Na koniec pokazuję, jak to robić."),
+     ("Jakie płatności i dostawy mogę mieć?", "Najczęściej BLIK, karta i szybki przelew oraz dostawa do paczkomatów, kurierem albo odbiór osobisty. Wszystko ustalamy na początku, zależnie od tego, co sprzedajesz."),
+     ("Czy przygotujesz regulamin sklepu?", "Nie – regulamin, politykę zwrotów i prywatności przygotowujesz Ty, najlepiej z prawnikiem albo w sprawdzonym generatorze. Ja umieszczam je w sklepie i podpinam w odpowiednich miejscach.")],
+    from_price=True,
+    note='Cena końcowa – nie doliczam VAT. Abonament platformy sklepowej, prowizje od płatności i domenę opłacasz bezpośrednio u dostawców.',
+    last_step='<li><strong>Start sprzedaży</strong> – sklep rusza na Twoim koncie, a ja pokazuję Ci, jak dodawać produkty i obsługiwać zamówienia.</li>',
+    service_type="Tworzenie sklepów internetowych", cta='Zamów sklep internetowy')
+
 # ---------------------------------------------------------------- PORADNIK
 ART = [
     ("ile-kosztuje-strona-internetowa", "Ile kosztuje strona internetowa dla firmy w 2026 roku?"),
@@ -284,8 +377,8 @@ rel = lambda s: [a for a in ART if a[0] != s]
 PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
     ART[0][0], 'Ile kosztuje strona internetowa dla firmy w 2026? Ceny i co na nie wpływa',
     ART[0][1],
-    'Ile kosztuje strona internetowa dla firmy w 2026 roku: od czego zależy cena, co jest w cenie, o jakich kosztach stałych pamiętać i jakie są moje ceny – od 1190 zł, bez VAT.',
-    'Krótko: u mnie strona promocyjna kosztuje 1190 zł, strona wizytówka 1990 zł, strona firmowa od 4490 zł, a odświeżenie starej strony od 1490 zł – to ceny końcowe, bez VAT. Poniżej wyjaśniam, od czego zależy cena i o jakich kosztach warto pamiętać.',
+    'Ile kosztuje strona internetowa i sklep dla firmy w 2026 roku: od czego zależy cena, co jest w cenie, o jakich kosztach stałych pamiętać i jakie są moje ceny – strona od 1190 zł, sklep od 4990 zł, bez VAT.',
+    'Krótko: u mnie strona promocyjna kosztuje 1190 zł, strona wizytówka 1990 zł, strona firmowa od 4490 zł, odświeżenie starej strony od 1490 zł, a sklep internetowy od 4990 zł – to ceny końcowe, bez VAT. Poniżej wyjaśniam, od czego zależy cena i o jakich kosztach warto pamiętać.',
     '''<h2>Od czego zależy cena strony internetowej?</h2>
 <p>Pytanie „ile kosztuje strona” przypomina pytanie „ile kosztuje samochód” – zależy, czego potrzebujesz. Na cenę najbardziej wpływają:</p>
 <ul>
@@ -300,8 +393,9 @@ PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
 <tr><th>Usługa</th><th>Cena</th><th>Dla kogo</th></tr>
 <tr><td><a href="/strona-promocyjna">Strona promocyjna</a></td><td>1190 zł</td><td>Jedna strona pod konkretną usługę, promocję lub wydarzenie</td></tr>
 <tr><td><a href="/strona-wizytowka">Strona wizytówka</a></td><td>1990 zł</td><td>Firmy, które chcą profesjonalnie zaistnieć w internecie – do 5 podstron</td></tr>
-<tr><td>Strona firmowa</td><td>od 4490 zł</td><td>Większe firmy – do 8 podstron</td></tr>
+<tr><td><a href="/strona-firmowa">Strona firmowa</a></td><td>od 4490 zł</td><td>Firmy z kilkoma usługami i dużą ilością treści – do 8 podstron</td></tr>
 <tr><td><a href="/odswiezenie-strony">Odświeżenie strony</a></td><td>od 1490 zł</td><td>Właściciele starych, przestarzałych stron</td></tr>
+<tr><td><a href="/sklep-internetowy">Sklep internetowy</a></td><td>od 4990 zł</td><td>Firmy, które chcą sprzedawać produkty online – z płatnościami i dostawą</td></tr>
 </table></div>
 <p><strong>Wszystkie ceny są cenami końcowymi – nie doliczam VAT.</strong> Dokładną wycenę podaję po zapoznaniu się z formularzem, <strong>zanim zaczniemy pracę</strong>, więc nie ma niespodzianek.</p>
 <h3>Dodatki</h3>
@@ -320,6 +414,7 @@ PAGES['blog/ile-kosztuje-strona-internetowa.html'] = article_page(
 <li><strong>Hosting</strong> – miejsce na serwerze, gdzie stoi strona. Dla prostej strony z plikami HTML wystarczą tanie, a często nawet darmowe usługi hostingu stron statycznych.</li>
 <li><strong>Zmiany w przyszłości</strong> – nowe ceny, zdjęcia czy usługi. U mnie możesz wykupić opiekę nad stroną od 79 zł miesięcznie.</li>
 </ul>
+<p>W przypadku <a href="/sklep-internetowy">sklepu internetowego</a> dochodzi jeszcze miesięczny abonament platformy sklepowej i prowizje operatora płatności od każdej transakcji – opłacasz je bezpośrednio u dostawców.</p>
 <h2>Kreator, szablon czy strona na zamówienie?</h2>
 <p>Kreatory stron (np. Wix) i gotowe szablony są tańsze na start, ale zwykle wymagają comiesięcznej opłaty, a strona wygląda podobnie do tysięcy innych. Strona robiona od zera kosztuje jednorazowo więcej, ale jest dopasowana do Twojej firmy, lekka i szybka. Jeśli strona ma przyciągać klientów, a nie tylko „być”, indywidualny projekt zwykle szybciej się zwraca.</p>''',
     [("Ile kosztuje najtańsza strona internetowa dla firmy?", "U mnie najtańsza jest strona promocyjna – 1190 zł (cena końcowa, bez VAT). To jedna przewijana strona pod konkretną usługę lub promocję."),

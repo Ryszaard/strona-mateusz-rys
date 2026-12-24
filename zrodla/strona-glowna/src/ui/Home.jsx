@@ -39,7 +39,7 @@ export default function Home() {
             </a>
           ))}
         </div>
-        <a href="/oferta#sklep" className="reveal shop-banner">
+        <a href="/sklep-internetowy" className="reveal shop-banner">
           <span className="new">Nowość</span>
           <div>
             <h3>Sklepy internetowe</h3>
@@ -75,7 +75,7 @@ export default function Home() {
       <footer className="border-t border-black/[0.06] py-10 text-[12px] leading-relaxed text-[#7a7f8f]">
         <div className="wrap grid gap-6 md:grid-cols-[1fr_2fr]">
           <div>
-            <p className="text-[14px] font-semibold text-[#0e0f14]">Mateusz Ryś – Strony internetowe</p>
+            <p className="text-[14px] font-semibold text-[#0e0f14]">Mateusz Ryś – Strony i sklepy internetowe</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               <a className="hover:text-[#0e0f14]" href="/oferta">Oferta</a>
               <a className="hover:text-[#0e0f14]" href="/oferta#kontakt">Kontakt</a>

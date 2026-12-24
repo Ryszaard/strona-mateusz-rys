@@ -16,7 +16,6 @@ Wersja polska i angielska, formularz zamówienia, cennik, portfolio, polityka pr
 | `podstrony.css` | Wygląd podstron usług i poradnika |
 | `favicon.ico` | Ikonka dla starszych przeglądarek i robotów |
 | `narzedzia/generuj_en.py`, `narzedzia/generuj_podstrony.py` | Skrypty tworzące wersję EN, podstrony usług i poradnik |
-| `realizacje/` | Portfolio: strona BMW M4 (`m4.html`) i jej zrzuty ekranu |
 | `404.html` | Strona „nie znaleziono” (PL/EN) – hosting pokazuje ją sam przy złym adresie |
 | `_headers` | Nagłówki bezpieczeństwa dla Cloudflare Pages (tworzony automatycznie, patrz niżej) |
 | `robots.txt`, `sitemap.xml` | Informacje dla Google: co indeksować i jakie są podstrony |

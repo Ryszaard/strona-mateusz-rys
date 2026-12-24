@@ -47,7 +47,7 @@ function Nav({ solid }) {
           <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] bg-grad text-[14px] font-extrabold">MR</span>
           <span className="leading-tight">
             <span className="block text-[16px] font-bold tracking-tight">Mateusz Ryś</span>
-            <span className="block text-[12px] font-medium opacity-60">Strony internetowe</span>
+            <span className="block text-[12px] font-medium opacity-60">Strony i sklepy internetowe</span>
           </span>
         </a>
         <nav className="hidden items-center gap-8 lg:flex">

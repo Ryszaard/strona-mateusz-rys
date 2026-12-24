@@ -65,10 +65,10 @@ const EN = {
   'Kontakt': 'Contact',
   'Zamów stronę': 'Order a website',
   'Strony internetowe': 'Websites',
+  'Strony i sklepy internetowe': 'Websites and online shops',
   'Mateusz Ryś – strona główna': 'Mateusz Ryś – home',
   'Menu': 'Menu',
   'Język / Language': 'Language',
-  'Samochód z tablicą mateuszrys.pl jadący nocą w deszczu': 'A car with a mateuszrys.pl number plate driving at night in the rain',
   'Mateusz Ryś · Strony internetowe': 'Mateusz Ryś · Websites',
   'Taką stronę zrobię': 'I will build a website',
   'dla Twojej firmy.': 'like this for your business.',
@@ -111,10 +111,11 @@ const EN = {
   'Opisz swoją stronę': 'Describe your website',
   'Pełna oferta, realizacje i o mnie': 'Full offer, portfolio and about me',
   'Mateusz Ryś – Strony internetowe': 'Mateusz Ryś – Websites',
+  'Mateusz Ryś – Strony i sklepy internetowe': 'Mateusz Ryś – Websites and online shops',
+  'Mateusz Ryś – Strony i sklepy internetowe dla firm': 'Mateusz Ryś – Websites and online shops for businesses',
   'Polityka prywatności': 'Privacy policy',
   'Zdjęcie samochodu: Damian B Oh,': 'Car photo: Damian B Oh,',
   ', licencja': ', licence',
-  '. Zdjęcie przycięte, wycięte z tła, z korektą kolorów i podmienioną tablicą. Strona jest pokazem moich możliwości i nie jest powiązana z BMW AG. BMW i M4 są znakami towarowymi BMW AG.': '. Cropped, cut out from its background, colour graded, with a replaced number plate. This page is a showcase of my work and is not affiliated with BMW AG. BMW and M4 are trademarks of BMW AG.',
 }
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim()
@@ -169,7 +170,7 @@ function translateTree(root) {
 }
 function applyAll() {
   document.documentElement.lang = lang
-  const t = 'Mateusz Ryś – Strony internetowe'
+  const t = 'Mateusz Ryś – Strony i sklepy internetowe dla firm'
   document.title = lang === 'en' ? EN[t] : t
   translateTree(document.body)
   listeners.forEach((fn) => fn(lang))

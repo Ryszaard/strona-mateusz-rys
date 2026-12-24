@@ -1,4 +1,4 @@
-# Mateusz Ryś – Strony internetowe
+# Mateusz Ryś – Strony i sklepy internetowe
 
 > Mateusz Ryś projektuje i tworzy nowoczesne, szybkie i dopasowane do telefonów strony internetowe dla firm w Polsce: strony promocyjne (1190 zł), strony wizytówki (1990 zł), strony firmowe do 8 podstron (od 4490 zł), odświeżanie starych stron (od 1490 zł) i proste sklepy internetowe (od 4990 zł). Ceny są końcowe, bez doliczania VAT. Każda strona to indywidualny projekt od zera, bez gotowych szablonów. Klient pracuje bezpośrednio z Mateuszem, bez pośredników i agencji. Po zakończeniu dostaje gotowe pliki strony i publikuje ją sam albo zleca publikację Mateuszowi (149 zł). Obsługa po polsku i angielsku.
 
@@ -6,9 +6,9 @@
 
 - [Strona promocyjna](https://mateuszrys.pl/strona-promocyjna): 1190 zł, 2 rundy poprawek w cenie. Jedna krótka, przewijana strona pod konkretną usługę, promocję lub wydarzenie, skupiona na jednym celu (telefon, zapis, zakup).
 - [Strona wizytówka](https://mateuszrys.pl/strona-wizytowka): 1990 zł, najczęściej wybierana. Do 5 podstron z indywidualnym projektem graficznym, założenie Wizytówki Google, sekcje o firmie, oferta, galeria i kontakt, wersja na telefon, tablet i komputer, podstawowa optymalizacja pod Google, poprawki do pełnego zadowolenia.
-- [Strona firmowa](https://mateuszrys.pl/oferta#cennik): od 4490 zł. Do 8 podstron.
+- [Strona firmowa](https://mateuszrys.pl/strona-firmowa): od 4490 zł. Do 8 podstron – osobne podstrony usług, realizacje, o firmie i kontakt, założenie Wizytówki Google. Zwykle 2–4 tygodnie.
 - [Odświeżenie strony](https://mateuszrys.pl/odswiezenie-strony): od 1490 zł. Nowy wygląd starej strony, dostosowanie do telefonów, uporządkowanie treści, szybsze ładowanie i lepsza widoczność w Google.
-- [Sklep internetowy](https://mateuszrys.pl/oferta#sklep): od 4990 zł. Prosty, nowoczesny sklep pod markę klienta: karty produktów, koszyk, płatności online (BLIK, karta, przelew), dostawa (paczkomaty, kurier, odbiór osobisty), wygoda na telefonie, prosty panel do dodawania produktów, dodanie pierwszych produktów i krótkie szkolenie. Abonament platformy sklepowej klient opłaca sam u dostawcy. Cena zależy od liczby produktów i funkcji.
+- [Sklep internetowy](https://mateuszrys.pl/sklep-internetowy): od 4990 zł. Budowany na sprawdzonej platformie sklepowej (np. Shopify); konto platformy, płatności i przewoźnika są zakładane na firmę klienta; regulamin i polityki przygotowuje klient. Zwykle 2–4 tygodnie. Prosty, nowoczesny sklep pod markę klienta: karty produktów, koszyk, płatności online (BLIK, karta, przelew), dostawa (paczkomaty, kurier, odbiór osobisty), wygoda na telefonie, prosty panel do dodawania produktów, dodanie pierwszych produktów i krótkie szkolenie. Abonament platformy sklepowej klient opłaca sam u dostawcy. Cena zależy od liczby produktów i funkcji.
 - Dodatki: dodatkowa podstrona 199 zł, publikacja strony (domena i hosting) 149 zł, teksty od 299 zł, wersja angielska +30%, opieka nad stroną od 79 zł/mies.
 - Ceny są końcowe (bez doliczania VAT) i nie obejmują hostingu ani domeny – te klient opłaca bezpośrednio u dostawcy. Dokładna wycena jest ustalana przed rozpoczęciem pracy.
 

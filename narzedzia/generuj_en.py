@@ -67,8 +67,8 @@ for el in soup.find_all(True):
 
 # 4. Nagłówek dokumentu
 soup.html['lang'] = 'en'
-title_pl = 'Mateusz Ryś – Strony internetowe'
-soup.title.string = 'Mateusz Ryś – Websites for businesses | Web design from 1190 PLN'
+title_pl = 'Mateusz Ryś – Strony i sklepy internetowe dla firm'
+soup.title.string = 'Mateusz Ryś – Websites and online shops for businesses'
 md = soup.find('meta', attrs={'name': 'description'})
 md['data-pl'] = md['content']
 md['content'] = EN[md['content']]
@@ -77,10 +77,10 @@ og = lambda p: soup.find('meta', property=p)
 og('og:locale')['content'] = 'en_GB'
 og('og:locale:alternate')['content'] = 'pl_PL'
 og('og:url')['content'] = SITE + '/en/'
-og('og:site_name')['content'] = 'Mateusz Ryś – Websites'
-og('og:title')['content'] = 'Mateusz Ryś – Websites for businesses'
-og('og:description')['content'] = 'Modern websites for businesses. Custom design, mobile-friendly, prices from 1190 PLN.'
-og('og:image:alt')['content'] = 'Mateusz Ryś – Websites. A website that sells your business for you.'
+og('og:site_name')['content'] = 'Mateusz Ryś – Websites and online shops'
+og('og:title')['content'] = 'Mateusz Ryś – Websites and online shops for businesses'
+og('og:description')['content'] = 'Modern websites and online shops for businesses. Custom design, mobile-friendly, websites from 1190 PLN, shops from 4990 PLN.'
+og('og:image:alt')['content'] = 'Mateusz Ryś – websites and online shops that bring in customers.'
 
 # 5. Dane strukturalne: FAQ po angielsku, opis firmy po angielsku
 for s in soup.find_all('script', type='application/ld+json'):
