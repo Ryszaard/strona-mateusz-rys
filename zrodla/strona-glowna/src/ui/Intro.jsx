@@ -11,6 +11,7 @@ const DEMOS = [
   { name: 'Barber Studio', tag: 'Strzyżenie i broda', cta: 'Zarezerwuj', c1: '#111827', c2: '#f59e0b', emoji: '✂️' },
   { name: 'Kawiarnia Ziarno', tag: 'Kawa, ciasta, śniadania', cta: 'Zobacz menu', c1: '#7c2d12', c2: '#fdba74', emoji: '☕' },
   { name: 'Auto Serwis Max', tag: 'Mechanika i diagnostyka', cta: 'Umów wizytę', c1: '#1e3a8a', c2: '#38bdf8', emoji: '🔧' },
+  { name: 'Sklep Lumi', tag: 'Świece i dodatki do domu', cta: 'Do koszyka', c1: '#4c1d95', c2: '#f0abfc', emoji: '🛍️' },
 ]
 
 const STAGES = ['Piszę kod', 'Układam sekcje', 'Dodaję wygląd', 'Wersja na telefon']
@@ -112,10 +113,10 @@ export default function Intro({ onExplore }) {
         <div className="intro-text">
           <p className="hello"><span className="wave" aria-hidden="true">👋</span> Cześć, jestem Mateusz</p>
           <h1>
-            Robię strony internetowe, które <Rotator />
+            Robię strony i sklepy internetowe, które <Rotator />
           </h1>
           <p className="lead">
-            Projektuję i buduję strony dla lokalnych firm – fryzjerów, warsztatów, kawiarni i wszystkich, którzy chcą, żeby klienci znaleźli ich w internecie. Każdą stronę robię od zera, sam, więc rozmawiasz bezpośrednio z osobą, która ją tworzy.
+            Projektuję i buduję strony oraz sklepy internetowe dla firm – fryzjerów, warsztatów, kawiarni, sklepów i wszystkich, którzy chcą, żeby klienci znaleźli ich w internecie. Każdą stronę robię od zera, sam, więc rozmawiasz bezpośrednio z osobą, która ją tworzy.
           </p>
           <div className="intro-cta">
             <a href="/oferta#zamow" className="btn-primary">Zamów swoją stronę <Arrow /></a>
@@ -124,7 +125,7 @@ export default function Intro({ onExplore }) {
           <ul className="intro-facts">
             <li><b>od 1190 zł</b><span>cena końcowa</span></li>
             <li><b>Od zera</b><span>bez szablonów</span></li>
-            <li><b>Na telefon</b><span>i komputer</span></li>
+            <li><b>Strony i sklepy</b><span>na telefon i komputer</span></li>
           </ul>
         </div>
 
@@ -135,6 +136,7 @@ export default function Intro({ onExplore }) {
             <span className="chip c1" aria-hidden="true">⚡ Szybka strona</span>
             <span className="chip c2" aria-hidden="true">📱 Wersja na telefon</span>
             <span className="chip c3" aria-hidden="true">🔎 Widoczna w Google</span>
+            <span className="chip c4" aria-hidden="true">🛒 Sklepy online</span>
           </div>
           <Builder />
         </div>

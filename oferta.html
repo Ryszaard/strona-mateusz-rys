@@ -43,7 +43,8 @@
     { "@type": "Offer", "name": "Strona promocyjna", "price": 1190, "priceCurrency": "PLN" },
     { "@type": "Offer", "name": "Strona wizytówka", "price": 1990, "priceCurrency": "PLN" },
     { "@type": "Offer", "name": "Strona firmowa", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 4490, "priceCurrency": "PLN" } },
-    { "@type": "Offer", "name": "Odświeżenie strony", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1490, "priceCurrency": "PLN" } }
+    { "@type": "Offer", "name": "Odświeżenie strony", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1490, "priceCurrency": "PLN" } },
+    { "@type": "Offer", "name": "Sklep internetowy", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 4990, "priceCurrency": "PLN" } }
   ]
 }
 </script>
@@ -465,6 +466,29 @@ footer{background:#f7f7fa}
 .rev-thanks h3{margin-bottom:6px}
 .rev-thanks p{color:var(--muted)}
 @media(max-width:640px){.rev-row{grid-template-columns:1fr}.rev-form{padding:24px 18px}.rev-grid{grid-template-columns:1fr}}
+/* SKLEP INTERNETOWY */
+.shop-card{margin:30px auto 0;max-width:1100px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;border-radius:28px;padding:40px;position:relative;background:linear-gradient(135deg,#f6f3ff,#eef8ff);border:1px solid #5b3df522;box-shadow:0 30px 60px -32px rgba(91,61,245,.35)}
+.shop-card .pop{position:absolute;top:-13px;left:40px;background:var(--grad);color:#fff;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.shop-card h3{font-size:28px;margin-bottom:8px}
+.shop-card .desc{color:var(--muted);margin-bottom:18px;font-size:15.5px;line-height:1.6}
+.shop-card .amount{font-family:Sora,sans-serif;font-size:42px;font-weight:700;margin-bottom:6px}
+.shop-card .amount small{font-size:18px;color:var(--muted);font-weight:500}
+.shop-card .hint{color:var(--muted);font-size:13px;margin-bottom:22px}
+.shop-card ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.shop-card li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.shop-card li svg{flex:none;margin-top:2px;color:var(--accent)}
+.shop-mock{position:relative;height:230px;margin-top:6px}
+.shop-mock .win{position:absolute;inset:0 60px 0 0;border-radius:14px;background:#fff;border:1px solid #0000000f;box-shadow:0 20px 40px -20px rgba(16,18,30,.35);overflow:hidden}
+.shop-mock .bar{display:flex;gap:5px;padding:9px 11px;background:#f4f4f7}.shop-mock .bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.shop-mock .bar i:nth-child(2){background:#febc2e}.shop-mock .bar i:nth-child(3){background:#28c840}
+.shop-mock .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+.shop-mock .prod{border-radius:10px;background:#f6f6fa;padding:8px;font-size:11px;font-weight:600}
+.shop-mock .prod span{display:block;height:58px;border-radius:7px;margin-bottom:6px;background:linear-gradient(135deg,#c7bbff,#bae6fd)}
+.shop-mock .prod:nth-child(2) span{background:linear-gradient(135deg,#fde68a,#fdba74)}.shop-mock .prod:nth-child(3) span{background:linear-gradient(135deg,#bbf7d0,#99f6e4)}
+.shop-mock .prod b{display:block;color:var(--accent);margin-top:2px}
+.shop-mock .cart{position:absolute;right:0;bottom:8px;width:150px;border-radius:14px;background:#0e0f14;color:#fff;padding:12px;font-size:11.5px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
+.shop-mock .cart p{display:flex;justify-content:space-between;margin:0 0 6px;color:#ffffffcc}
+.shop-mock .cart .pay{margin-top:8px;text-align:center;background:var(--grad);border-radius:999px;padding:6px;font-weight:700;color:#fff}
+@media(max-width:900px){.shop-card{grid-template-columns:1fr;padding:30px 22px}.shop-card ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -699,6 +723,34 @@ footer{background:#f7f7fa}
         <a href="#zamow" class="btn btn-ghost" style="width:100%;justify-content:center" data-pkg="Odświeżenie strony">Odśwież swoją stronę</a>
       </div>
     </div>
+    <div class="shop-card reveal" id="sklep">
+      <span class="pop">Nowość</span>
+      <div>
+        <h3>Sklep internetowy</h3>
+        <p class="desc">Chcesz sprzedawać online? Zrobię Ci prosty, nowoczesny sklep, w którym klient wybierze produkt, zapłaci online i zamówi dostawę – a Ty sam dodasz nowe produkty bez programisty.</p>
+        <div class="amount"><small>od</small> 4990 <small>zł</small></div>
+        <p class="hint">Cena zależy od liczby produktów i funkcji. Abonament platformy sklepowej opłacasz sam, bezpośrednio u dostawcy.</p>
+        <ul>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Projekt sklepu pod Twoją markę</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Karty produktów, koszyk i zamówienia</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Płatności online: BLIK, karta, przelew</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dostawa: paczkomaty, kurier, odbiór osobisty</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Wygodne zakupy na telefonie</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Prosty panel do dodawania produktów</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dodanie pierwszych produktów</li>
+          <li><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Krótkie szkolenie z obsługi sklepu</li>
+        </ul>
+      </div>
+      <div>
+        <div class="shop-mock" aria-hidden="true">
+          <div class="win"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="grid"><div class="prod"><span></span>Bluza<b>149 zł</b></div><div class="prod"><span></span>Świeca<b>59 zł</b></div><div class="prod"><span></span>Kubek<b>39 zł</b></div></div>
+          </div>
+          <div class="cart"><p><span>Koszyk (2)</span><span>208 zł</span></p><p><span>Dostawa</span><span>Paczkomat</span></p><div class="pay">Zapłać BLIK</div></div>
+        </div>
+        <a href="#zamow" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:22px" data-pkg="Sklep internetowy">Zamów sklep internetowy</a>
+      </div>
+    </div>
     <div class="price-extra reveal">
       <p><b>Strona firmowa (do 8 podstron)</b> – od 4490 zł</p>
       <p><b>Dodatki:</b> dodatkowa podstrona 199 zł · publikacja strony (domena i hosting) 149 zł · teksty na stronę od 299 zł · wersja angielska +30% · opieka nad stroną od 79 zł/mies.</p>
@@ -791,6 +843,7 @@ footer{background:#f7f7fa}
               <label class="chip"><input type="radio" name="Pakiet" value="Strona wizytówka" checked><span>Strona wizytówka (1990 zł)</span></label>
               <label class="chip"><input type="radio" name="Pakiet" value="Odświeżenie strony"><span>Odświeżenie strony (od 1490 zł)</span></label>
               <label class="chip"><input type="radio" name="Pakiet" value="Strona firmowa"><span>Strona firmowa (od 4490 zł)</span></label>
+              <label class="chip"><input type="radio" name="Pakiet" value="Sklep internetowy"><span>Sklep internetowy (od 4990 zł)</span></label>
               <label class="chip"><input type="radio" name="Pakiet" value="Indywidualna wycena"><span>Coś większego – indywidualna wycena</span></label>
               <label class="chip"><input type="radio" name="Pakiet" value="Nie wiem – doradź"><span>Nie wiem – doradź mi</span></label>
             </div>
@@ -1343,6 +1396,26 @@ footer{background:#f7f7fa}
 <script>
 (function(){
   const EN = {
+    "Zapłać BLIK": "Pay with BLIK",
+    "Świeca": "Candle",
+    "Bluza": "Hoodie",
+    "Kubek": "Mug",
+    "Koszyk (2)": "Cart (2)",
+    "Paczkomat": "Parcel locker",
+    "Nowość": "New",
+    "Sklep internetowy": "Online shop",
+    "Chcesz sprzedawać online? Zrobię Ci prosty, nowoczesny sklep, w którym klient wybierze produkt, zapłaci online i zamówi dostawę – a Ty sam dodasz nowe produkty bez programisty.": "Want to sell online? I'll build you a simple, modern shop where customers pick a product, pay online and choose delivery – and you add new products yourself, no developer needed.",
+    "Cena zależy od liczby produktów i funkcji. Abonament platformy sklepowej opłacasz sam, bezpośrednio u dostawcy.": "The price depends on the number of products and features. You pay the shop platform subscription yourself, directly to the provider.",
+    "Projekt sklepu pod Twoją markę": "Shop design tailored to your brand",
+    "Karty produktów, koszyk i zamówienia": "Product pages, cart and orders",
+    "Płatności online: BLIK, karta, przelew": "Online payments: BLIK, card, bank transfer",
+    "Dostawa: paczkomaty, kurier, odbiór osobisty": "Delivery: parcel lockers, courier, pickup",
+    "Wygodne zakupy na telefonie": "Easy shopping on mobile",
+    "Prosty panel do dodawania produktów": "Simple panel for adding products",
+    "Dodanie pierwszych produktów": "First products added for you",
+    "Krótkie szkolenie z obsługi sklepu": "Short training on running the shop",
+    "Zamów sklep internetowy": "Order an online shop",
+    "Sklep internetowy (od 4990 zł)": "Online shop (from 4990 PLN)",
     "Opinie": "Reviews",
     "Co mówią": "What my",
     "moi klienci": "clients say",

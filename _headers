@@ -1,7 +1,7 @@
 # Plik tworzony automatycznie przez narzedzia/aktualizuj_naglowki.py – nie edytuj ręcznie.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-6Mjsr//DroXHMeEH2Tx2oONcH+ZGaHGSzUigrKADAGM=' 'sha256-8ks25vbXYbfv1ZkpQJy+V4aGBZlKm+XeQrpC0zn1xto=' 'sha256-ANKcBbrh6gzs2V35fmkBor5jzMt4OMd5W4oTw0hRaDI=' 'sha256-GLvXTil0b+HDyBC+IKoPbfcLamqUdfaDs+9EhtRo+Es=' 'sha256-U07NZtxiwds/JYlFZD7nzCUhYTv5tcxLKjr0KkdD1Ac='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-6Mjsr//DroXHMeEH2Tx2oONcH+ZGaHGSzUigrKADAGM=' 'sha256-ANKcBbrh6gzs2V35fmkBor5jzMt4OMd5W4oTw0hRaDI=' 'sha256-GLvXTil0b+HDyBC+IKoPbfcLamqUdfaDs+9EhtRo+Es=' 'sha256-XPTLVgmZhuJKWRqZlp0nAw0gGKo4MhxfI9b/wpzm5cM=' 'sha256-pK+fWh6W7tDHEbWGCdX2NX6y0k0DCaHD+qEx+cK68rE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

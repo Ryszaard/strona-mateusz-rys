@@ -17,7 +17,7 @@ export default function Home() {
           <p className="kicker text-mblue">Oferta</p>
           <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.02em] md:text-6xl">Wybierz, od czego zaczynamy.</h2>
           <p className="mt-5 text-[16px] font-light leading-relaxed text-[#5c6070] md:text-[18px]">
-            Każdą stronę projektuję od zera, pod Twoją firmę. Ceny są końcowe i ustalamy je przed rozpoczęciem pracy.
+            Każdą stronę i każdy sklep projektuję od zera, pod Twoją firmę. Ceny są końcowe i ustalamy je przed rozpoczęciem pracy.
           </p>
         </div>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -39,6 +39,21 @@ export default function Home() {
             </a>
           ))}
         </div>
+        <a href="/oferta#sklep" className="reveal shop-banner">
+          <span className="new">Nowość</span>
+          <div>
+            <h3>Sklepy internetowe</h3>
+            <p>Chcesz sprzedawać online? Zrobię Ci prosty, nowoczesny sklep: klient wybiera produkt, płaci online i zamawia dostawę, a Ty sam dodajesz nowe produkty.</p>
+            <div className="tags"><span>BLIK, karta, przelew</span><span>Paczkomaty i kurier</span><span>Wygodny na telefonie</span><span>Prosty panel</span></div>
+            <div className="price"><b>od 4990 zł</b><em>Zobacz szczegóły <Arrow /></em></div>
+          </div>
+          <div className="sb-mock" aria-hidden="true">
+            <div className="win"><div className="bar"><i /><i /><i /></div>
+              <div className="grid"><div className="prod"><span />Bluza<b>149 zł</b></div><div className="prod"><span />Świeca<b>59 zł</b></div><div className="prod"><span />Kubek<b>39 zł</b></div></div>
+            </div>
+            <div className="cart"><p><span>Koszyk (2)</span><span>208 zł</span></p><p><span>Dostawa</span><span>Paczkomat</span></p><div className="pay">Zapłać BLIK</div></div>
+          </div>
+        </a>
       </section>
 
       <section className="border-t border-black/[0.06] bg-[#f7f7fa]">
